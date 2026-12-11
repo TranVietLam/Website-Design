@@ -2,492 +2,374 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VECTRA® — Thiết Kế Website Chuyên Nghiệp, Dễ Lên Top Google &amp; Chốt Đơn Cao</title>
-  <meta name="description" content="VECTRA® cung cấp dịch vụ thiết kế website sang trọng, dễ hiểu, chuẩn tìm kiếm Google và tốc độ mở trang dưới 1 giây với chi phí chỉ từ 500.000đ." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n="page_title">VECTRA® — Làm Website Chỉ 500K Chuẩn Đẹp, Dễ Lên Top Google & Chốt Đơn Cao</title>
+  <meta name="description" content="VECTRA® thiết kế website trọn gói chỉ 500K, chuẩn giao diện, tốc độ dưới 1 giây, dễ lên Top Google và tối ưu chốt đơn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Structured Data (SEO Schema JSON-LD) -->
-  <script type="application/ld+json" id="seo-schema-org">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "VECTRA Digital Studio",
-    "description": "Dịch vụ thiết kế website doanh nghiệp và bán hàng trọn gói, dễ lên top Google và mở trang siêu nhanh.",
-    "areaServed": "VN",
-    "url": "https://www.google.com/search?q=https://vectra.vn",
-    "telephone": "+84-909-888-777",
-    "priceRange": "500.000đ - 5.000.000đ"
-  }
-  </script>
 </head>
 <body>
-  <!-- Subtle Numeric Matrix Canvas -->
-  <canvas id="matrix-bg" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
   <div id="scroll-progress"></div>
 
-  <div class="site-wrapper">
-    <!-- 1. HEADER -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="#gioi-thieu" class="brand">
-          <span class="brand-dot"></span>
-          <span>VECTRA®</span>
-        </a>
+  <!-- NỀN VANTA.JS 3D TOÀN TRANG -->
+  <div id="vanta-bg" class="site-bg-system" aria-hidden="true"></div>
 
-        <nav class="nav-desktop" aria-label="Điều hướng chính">
-          <a href="#gioi-thieu" class="nav-link" data-i18n="nav_intro">Giới thiệu</a>
-          <a href="#diem-dau" class="nav-link" data-i18n="nav_pain">Vấn đề</a>
-          <a href="#giai-phap" class="nav-link" data-i18n="nav_pricing">Bảng giá</a>
-          <a href="#ai-builder" class="nav-link" data-i18n="nav_cases">Mẫu website</a>
-          <a href="#blog-seo" class="nav-link" data-i18n="nav_blog">Blog kiến thức</a>
-          <a href="#lien-he" class="nav-link" data-i18n="nav_contact">Liên hệ</a>
-        </nav>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"></span>
+        <span>VECTRA<sup class="brand-reg">®</sup></span>
+      </a>
 
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Chuyển đổi ngôn ngữ / Language switcher">
-            <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-          <a href="#dang-ky" class="btn-tap btn-tap-sm">
-            <span data-i18n="nav_cta">Bắt đầu dự án</span>
-            <span class="btn-tap-arrow" aria-hidden="true">↗</span>
-          </a>
-          <button type="button" id="mobile-toggle" class="mobile-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
-        </div>
-      </div>
-
-      <div id="mobile-menu" class="mobile-menu">
-        <a href="#gioi-thieu" class="nav-link" data-i18n="nav_intro">Giới thiệu</a>
-        <a href="#diem-dau" class="nav-link" data-i18n="nav_pain">Vấn đề</a>
-        <a href="#giai-phap" class="nav-link" data-i18n="mnav_pricing">Giải pháp &amp; Bảng giá</a>
-        <a href="#ai-builder" class="nav-link" data-i18n="nav_cases">Mẫu website</a>
-        <a href="#blog-seo" class="nav-link" data-i18n="nav_blog">Blog kiến thức</a>
-        <a href="#dang-ky" class="nav-link" data-i18n="mnav_consult">Đăng ký tư vấn</a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link active" data-i18n="nav_intro">Giới thiệu</a>
+        <a href="#thuc-trang" class="nav-link" data-i18n="nav_pain">Vấn đề</a>
+        <a href="#bang-gia" class="nav-link" data-i18n="nav_pricing">Gói 500K</a>
+        <a href="#dong-cam" class="nav-link" data-i18n="nav_empathy">Đồng cảm</a>
+        <a href="#bao-gia" class="nav-link" data-i18n="nav_consult">Báo giá</a>
         <a href="#lien-he" class="nav-link" data-i18n="nav_contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn-tap btn-tap-sm select-pkg" data-pkg="Tư vấn từ Header">
+          <span data-i18n="nav_cta">Bắt đầu dự án</span>
+          <span class="btn-tap-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
-    </header>
+    </div>
 
-    <main>
-      <!-- 2. GIỚI THIỆU (TAPLINK STYLE HERO) -->
-      <section id="gioi-thieu" class="hero hero-tap">
-        <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#top" class="nav-link" data-i18n="nav_intro">Giới thiệu</a>
+      <a href="#thuc-trang" class="nav-link" data-i18n="nav_pain">Vấn đề</a>
+      <a href="#bang-gia" class="nav-link" data-i18n="nav_pricing">Gói 500K</a>
+      <a href="#dong-cam" class="nav-link" data-i18n="nav_empathy">Đồng cảm</a>
+      <a href="#bao-gia" class="nav-link" data-i18n="nav_consult">Báo giá</a>
+      <a href="#lien-he" class="nav-link" data-i18n="nav_contact">Liên hệ</a>
+      <button type="button" class="btn btn-primary select-pkg" data-pkg="Tư vấn từ Mobile Menu" style="margin-top:8px;width:100%;" data-i18n="mnav_consult">Nhận báo giá</button>
+    </div>
+  </header>
 
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <div class="hero-title-wrap">
-                <h1 class="hero-title" data-i18n-html="hero_title">
-                  Biến khách ghé thăm<br />thành <em>khách mua hàng</em><br />ngay trên website
-                </h1>
-              </div>
+  <main>
+    <!-- 1. HERO ĐỘC LẬP 1 KHUNG HÌNH -->
+    <section id="top" class="hero-tap hero-framed">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
 
-              <p class="hero-desc" data-i18n="hero_desc">
-                Thiết kế đẹp mắt, dễ lên Top Google và mở trang chưa tới 1 giây — giúp thương hiệu của bạn tạo niềm tin ngay từ lần đầu khách ghé thăm.
-              </p>
-
-              <div class="hero-cta">
-                <a href="#dang-ky" class="btn-tap">
-                  <span data-i18n="hero_cta_1">Nhận báo giá 24h</span>
-                  <span class="btn-tap-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a href="#ai-builder" class="btn btn-outline" data-i18n="hero_cta_2">Xem mẫu website</a>
-              </div>
-
-              <div class="hero-proof">
-                <div class="hero-avatars" aria-hidden="true">
-                  <span style="background:#ea580c">M</span>
-                  <span style="background:#2563eb">H</span>
-                  <span style="background:#10b981">T</span>
-                  <span style="background:#7c3aed">A</span>
-                </div>
-                <div class="hero-proof-meta">
-                  <div class="hero-stars" aria-label="5 trên 5 sao">★★★★★</div>
-                  <div class="hero-proof-text" data-i18n="hero_proof">500+ website đã bàn giao</div>
-                </div>
-              </div>
+      <div class="hero-container-framed">
+        <div class="hero-grid hero-grid-showcase">
+          <div class="hero-copy">
+            <div class="hero-title-wrap">
+              <h1 class="hero-title" data-i18n-html="hero_title">
+                Biến khách ghé thăm<br />thành <em>khách mua hàng</em><br />ngay trên website
+              </h1>
             </div>
-
-            <!-- Right Column: Vertical Taplink-style Phone Showcase + Floating Cards -->
-            <div class="tap-showcase reveal" id="metrics-3d-stage">
-              <div class="tap-top-chip">
-                <span>⚡</span>
-                <span data-i18n="sc_pill">Mở trang dưới 0.8s</span>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Thiết kế đẹp mắt, dễ lên Top Google và mở trang chưa tới 1 giây — giúp thương hiệu của bạn tạo niềm tin ngay từ lần đầu khách ghé thăm.
+            </p>
+            <div class="hero-cta">
+              <button type="button" class="btn-tap select-pkg" data-pkg="Nhận báo giá 24h từ Hero">
+                <span data-i18n="hero_cta_1">Nhận báo giá 24h</span>
+                <span class="btn-tap-arrow" aria-hidden="true">↗</span>
+              </button>
+              <a href="#bang-gia" class="btn btn-outline" data-i18n="hero_cta_2">Xem gói 500K</a>
+            </div>
+            <div class="hero-proof">
+              <div class="hero-avatars" aria-hidden="true">
+                <span style="background:#ea580c">M</span>
+                <span style="background:#0284c7">L</span>
+                <span style="background:#16a34a">H</span>
+                <span style="background:#7c3aed">T</span>
               </div>
-
-              <div class="tap-stage-inner" id="metrics-3d-card">
-                <div class="tap-phone-card">
-                  <div class="tap-phone-cover">
-                    <img src="assets/case-study-1.jpg" alt="Website mẫu VECTRA" />
-                    <span class="tap-phone-brand" data-i18n="sc_brand">THƯƠNG HIỆU</span>
-                  </div>
-                  <div class="tap-phone-body">
-                    <div class="tap-phone-heading" data-i18n="sc_heading">Sản phẩm nổi bật, khách nhìn là tin.</div>
-                    <p class="tap-phone-sub" data-i18n="sc_tag">Giao diện độc quyền • Chuẩn Google</p>
-                    <a href="#dang-ky" class="tap-phone-btn" data-i18n="sc_btn">Đặt hàng ngay →</a>
-
-                    <div class="tap-icon-row" aria-hidden="true">
-                      <span>🌐</span><span>⚡</span><span>🔍</span><span>💬</span>
-                    </div>
-
-                    <div class="tap-mini-stats">
-                      <div><strong>0.7s</strong><span data-i18n="sc_p1">Tốc độ</span></div>
-                      <div><strong>+240%</strong><span data-i18n="sc_p2">Đơn hàng</span></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Floating Card Top-Right: Revenue Chart -->
-                <div class="tap-float-card tap-float-sales" aria-hidden="true">
-                  <div class="tf-label" data-i18n="tf_sales_label">Doanh thu tháng</div>
-                  <div class="tf-val">184.5M</div>
-                  <div class="tf-bars">
-                    <span style="height:35%"></span>
-                    <span style="height:50%"></span>
-                    <span style="height:45%"></span>
-                    <span style="height:70%"></span>
-                    <span style="height:85%"></span>
-                    <span class="hi" style="height:100%"></span>
-                  </div>
-                </div>
-
-                <!-- Floating Card Bottom-Left: New Order Notification -->
-                <div class="tap-float-card tap-float-order" aria-hidden="true">
-                  <span class="tf-order-dot"></span>
-                  <div>
-                    <div class="tf-order-tag" data-i18n="tf_order_tag">Đơn hàng mới</div>
-                    <div class="tf-order-name" data-i18n="tf_order_name">Gói Doanh Nghiệp</div>
-                    <div class="tf-order-price">+3.000.000đ</div>
-                  </div>
-                </div>
+              <div>
+                <div class="hero-stars" aria-hidden="true">★★★★★</div>
+                <div class="hero-proof-text" data-i18n="hero_proof">500+ website đã bàn giao</div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 3. VẤN ĐỀ & GIẢI PHÁP (ONE LINK STYLE) -->
-      <section id="diem-dau" class="section one-link-section">
-        <div class="container">
-          <div class="one-link-header reveal">
-            <div class="section-label" data-i18n="ol_label">Thực trạng &amp; Giải pháp</div>
-            <h2 class="section-title ol-main-title" data-i18n-html="ol_title">Một giải pháp trọn vẹn<br />cho <em>mọi điểm nghẽn</em></h2>
-          </div>
+          <div class="hero-right-fan">
+            <div class="hero-search-box" id="hero-search-trigger" role="button" tabindex="0">
+              <div class="hero-search-bar">
+                <span class="hero-search-dot" aria-hidden="true"></span>
+                <span class="hero-search-text" id="hero-search-typed">Đồ ăn: Chạm là thèm, mở là đặt</span>
+                <span class="hero-search-btn" data-i18n="hero_pill_consult">+ Tư vấn</span>
+              </div>
+              <div class="hero-site-switcher" role="tablist" aria-label="Chọn 1 trong 3 mẫu website">
+                <button type="button" class="site-pill active" data-site-idx="0" data-i18n="hero_pill_food">1. Đồ ăn</button>
+                <button type="button" class="site-pill" data-site-idx="1" data-i18n="hero_pill_fitness">2. Fitness</button>
+                <button type="button" class="site-pill" data-site-idx="2" data-i18n="hero_pill_delivery">3. Giao hàng</button>
+              </div>
+            </div>
 
-          <div class="ol-tabs" id="ol-tabs" role="tablist">
-            <button type="button" class="ol-tab active" data-ol="0" data-i18n="ol_t0">Giao diện độc quyền</button>
-            <button type="button" class="ol-tab" data-ol="1" data-i18n="ol_t1">Tốc độ dưới 1s</button>
-            <button type="button" class="ol-tab" data-ol="2" data-i18n="ol_t2">Chuẩn điện thoại</button>
-            <button type="button" class="ol-tab" data-ol="3" data-i18n="ol_t3">Lên Top Google</button>
-          </div>
-
-          <div class="ol-card reveal" id="ol-card">
-            <div class="ol-visual-col" id="ol-visual"></div>
-            <div class="ol-copy-col" id="ol-copy"></div>
+            <div class="ai-fan-stage in-hero" id="ai-fan-stage"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3.5. AI BUILDER (TÙY BIẾN 3 SẢN PHẨM THEO Ô NHẬP) -->
-      <section id="ai-builder" class="section ai-builder-section">
-        <div class="container">
-          <div class="ai-header reveal">
-            <div class="ai-pill-tag">✦ AI BUILDER</div>
-            <h2 class="section-title ai-main-title" data-i18n-html="ai_title">Mô tả ngành hàng của bạn,<br /><em>VECTRA® dựng mẫu ngay</em></h2>
+    <!-- 2. THỰC TRẠNG & GIẢI PHÁP (MARQUEE TRÁI -> PHẢI) -->
+    <section id="thuc-trang" class="one-link-section">
+      <div class="container">
+        <div class="one-link-header reveal">
+          <div class="section-label" style="justify-content:center;" data-i18n="ol_label">Thực trạng & Giải pháp</div>
+          <h2 class="section-title ol-main-title" data-i18n-html="ol_title">Một giải pháp trọn vẹn<br />cho <em>mọi điểm nghẽn</em></h2>
+        </div>
+
+        <div class="ol-marquee-topbar reveal">
+          <div class="ol-stream-status">
+            <span class="ol-stream-dot" aria-hidden="true"></span>
+            <span id="ol-stream-label" data-i18n="ol_stream_run">Đang chạy: Trái → Phải</span>
           </div>
+          <button type="button" class="ol-pause-btn" id="ol-pause-btn" data-i18n="ol_pause">⏸ Tạm dừng</button>
+        </div>
 
-          <form id="ai-builder-form" class="ai-prompt-wrap reveal">
-            <div class="ai-prompt-box">
-              <input id="ai-prompt-input" type="text" autocomplete="off" placeholder="Ví dụ: Shop thời trang nữ, nha khoa thẩm mỹ, quán cà phê..." data-i18n-placeholder="ai_ph" />
-              <button type="submit" id="ai-create-btn" class="btn-tap">
-                <span>✦</span>
-                <span data-i18n="ai_btn">Tạo mẫu</span>
+        <div class="ol-marquee-viewport" id="ol-marquee-viewport">
+          <div class="ol-marquee-track" id="ol-marquee-track">
+            <div class="ol-marquee-group" id="ol-group-primary"></div>
+            <div class="ol-marquee-group" id="ol-group-clone" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="ol-bottom-bar reveal">
+          <p class="ol-bottom-note" data-i18n="ol_bottom_note">Rê chuột hoặc chạm vào thẻ để tạm dừng • Gọn, sắc nét, dễ đọc.</p>
+          <a href="#bang-gia" class="btn btn-primary btn-sm" data-i18n="ol_cta_btn">Xem gói 500K ngay</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GÓI 500K DUY NHẤT -->
+    <section id="bang-gia" class="section pricing-section pricing-framed">
+      <div class="container pricing-framed-inner">
+        <div class="pricing-head-row reveal">
+          <div class="section-label" style="margin-bottom:0;" data-i18n="sol_label">Gói duy nhất • Minh bạch chi phí</div>
+          <div class="promo-pill" data-i18n="promo_pill">TRỌN GÓI 500K • TẶNG SSL, ZALO/MESSENGER & BẢO HÀNH</div>
+        </div>
+
+        <div class="headline-3d-stage reveal">
+          <h2 class="title-3d-extrude" tabindex="0" data-i18n-html="title_500k_3d">
+            Làm website chỉ <span class="num-3d-pop">500K</span>
+          </h2>
+          <p class="subtitle-3d-clean" data-i18n="sub_500k_3d">Chuẩn đẹp, tốc độ dưới 1 giây, không phát sinh chi phí ẩn.</p>
+        </div>
+
+        <div class="solo-500k-live-wrap reveal">
+          <div class="solo-500k-live-card">
+            <div class="live-card-shine" aria-hidden="true"></div>
+
+            <div class="solo-500k-left">
+              <div class="price-top-row">
+                <span class="live-status-pill">
+                  <span class="live-pulse-dot" aria-hidden="true"></span>
+                  <span data-i18n="pkg1_tag">GÓI TIÊU CHUẨN • BÀN GIAO 2–3 NGÀY</span>
+                </span>
+                <span class="discount-badge hot" data-i18n="pkg1_badge">Tiết kiệm 65%</span>
+              </div>
+
+              <div class="price-name" data-i18n="pkg1_name">Website Bán Hàng Trọn Gói</div>
+              <div class="price-compare" data-i18n-html="pkg1_compare">Giá gốc: <s>1.500.000đ</s></div>
+
+              <div class="price-live-row">
+                <div class="price-val hero-price-500k">500.000<span data-i18n="currency_vnd">VNĐ</span></div>
+                <span class="price-live-chip" data-i18n="chip_one_time">Thanh toán 1 lần</span>
+              </div>
+
+              <div class="price-perk hot" data-i18n="pkg1_perk">🎁 Tặng nút Zalo/Messenger + 1 banner riêng + Chuẩn Mobile & tốc độ &lt;1s</div>
+
+              <button type="button" class="btn btn-accent select-pkg solo-500k-btn" data-pkg="Website 500K (500.000VNĐ)" data-i18n="pkg1_btn">
+                Đặt làm Website 500K ngay →
               </button>
             </div>
-            <div class="ai-steps" id="ai-steps">
-              <span class="ai-step done" data-step="0"><i>✓</i> <b data-i18n="ai_s1">Ngành hàng</b></span>
-              <span class="ai-step done" data-step="1"><i>✓</i> <b data-i18n="ai_s2">Giao diện</b></span>
-              <span class="ai-step done" data-step="2"><i>✓</i> <b data-i18n="ai_s3">Nội dung</b></span>
-              <span class="ai-step done" data-step="3"><i>✓</i> <b data-i18n="ai_s4">Chốt đơn &amp; Zalo</b></span>
-              <span class="ai-done-time" id="ai-done-time" data-i18n="ai_time">Xong trong 0.8s</span>
-            </div>
-          </form>
 
-          <div class="ai-fan-stage reveal" id="ai-fan-stage"></div>
-        </div>
-      </section>
-
-      <!-- 4. BẢNG GIÁ -->
-      <section id="giai-phap" class="section">
-        <div class="container">
-          <div class="section-label" data-i18n="sol_label">Bảng giá ưu đãi</div>
-          <h2 class="section-title" data-i18n="sol_title">Đẹp mắt, dễ dùng và ra đơn thật.</h2>
-
-          <!-- Bảng giá hấp dẫn mới -->
-          <div class="pricing-header-note reveal">
-            <span class="promo-pill" data-i18n="promo_pill">ƯU ĐÃI THÁNG NÀY • TẶNG KÈM TÊN MIỀN, LƯU TRỮ &amp; BẢO HÀNH</span>
-          </div>
-
-          <div class="pricing-grid">
-            <!-- Gói 1: 500.000đ -->
-            <div class="price-card reveal">
-              <div>
-                <div class="price-top-row">
-                  <div class="price-tag" data-i18n="pkg1_tag">01 • Khởi nghiệp</div>
-                  <span class="discount-badge" data-i18n="pkg1_badge">Giảm 65%</span>
-                </div>
-                <h3 class="price-name" data-i18n="pkg1_name">Landing Page Bán Hàng</h3>
-                <div class="price-compare" data-i18n-html="pkg1_compare">Giá gốc: <s>1.500.000đ</s></div>
-                <div class="price-val">500.000<span>VNĐ</span></div>
-                <div class="price-perk" data-i18n="pkg1_perk">🎁 Tặng cài đặt nút Zalo, Messenger &amp; 1 banner sản phẩm</div>
-                <ul class="price-features">
-                  <li data-i18n="pkg1_f1">Thiết kế 1 trang giới thiệu gọn đẹp, dễ chốt đơn</li>
-                  <li data-i18n="pkg1_f2">Hiển thị mượt mà trên mọi dòng điện thoại</li>
-                  <li data-i18n="pkg1_f3">Gắn sẵn Form nhận đơn &amp; công cụ đếm lượt khách</li>
-                  <li data-i18n="pkg1_f4">Bàn giao nhanh chỉ trong 2–3 ngày làm việc</li>
-                </ul>
+            <div class="solo-500k-right">
+              <div class="live-browser-bar">
+                <div class="live-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="live-url">vectra.vn/goi-500k</div>
+                <div class="live-speed-tag">&lt; 1.0s</div>
               </div>
-              <button type="button" class="btn btn-outline select-pkg" data-pkg="Landing Page (500.000VNĐ)" data-i18n="pkg1_btn">Chọn gói 500K ngay</button>
-            </div>
-
-            <!-- Gói 2: 3.000.000đ -->
-            <div class="price-card featured reveal">
-              <div class="featured-ribbon" data-i18n="pkg2_ribbon">PHỔ BIẾN NHẤT</div>
-              <div>
-                <div class="price-top-row">
-                  <div class="price-tag" data-i18n="pkg2_tag">02 • Chuyên nghiệp</div>
-                  <span class="discount-badge hot" data-i18n="pkg2_badge">Tiết kiệm 2 triệu</span>
+              <div class="perk-live-list">
+                <div class="perk-live-item">
+                  <span class="perk-live-num">01</span>
+                  <p data-i18n="pkg1_f1">Giao diện sắc nét chuẩn UI/UX, tối ưu chốt đơn ngay trên trang</p>
                 </div>
-                <h3 class="price-name" data-i18n="pkg2_name">Website Doanh Nghiệp</h3>
-                <div class="price-compare" data-i18n-html="pkg2_compare">Giá gốc: <s>5.000.000đ</s></div>
-                <div class="price-val">3.000.000<span>VNĐ</span></div>
-                <div class="price-perk hot" data-i18n="pkg2_perk">🎁 Tặng 01 năm lưu trữ tốc độ cao + Khóa bảo mật SSL + 5 bài viết mẫu</div>
-                <ul class="price-features">
-                  <li data-i18n="pkg2_f1">Đầy đủ trang Giới thiệu, Sản phẩm, Dịch vụ &amp; Blog lên Top Google</li>
-                  <li data-i18n="pkg2_f2">Trang quản trị tiếng Việt, tự đổi ảnh và sửa giá cực dễ</li>
-                  <li data-i18n="pkg2_f3">Tối ưu tốc độ mở trang nhanh &amp; chuẩn hiển thị Google</li>
-                  <li data-i18n="pkg2_f4">Bảo hành kỹ thuật và hỗ trợ chỉnh sửa 12 tháng</li>
-                </ul>
-              </div>
-              <button type="button" class="btn btn-primary select-pkg" data-pkg="Website Doanh Nghiệp (3.000.000VNĐ)" data-i18n="pkg2_btn">Chọn gói 3 Triệu (Ưu đãi)</button>
-            </div>
-
-            <!-- Gói 3: 5.000.000đ -->
-            <div class="price-card reveal">
-              <div>
-                <div class="price-top-row">
-                  <div class="price-tag" data-i18n="pkg3_tag">03 • Cao cấp VIP</div>
-                  <span class="discount-badge" data-i18n="pkg3_badge">Trọn gói A–Z</span>
+                <div class="perk-live-item">
+                  <span class="perk-live-num">02</span>
+                  <p data-i18n="pkg1_f2">Mượt mà mọi điện thoại & mở trang nhanh dưới 1 giây</p>
                 </div>
-                <h3 class="price-name" data-i18n="pkg3_name">Website Bán Hàng Cao Cấp</h3>
-                <div class="price-compare" data-i18n-html="pkg3_compare">Giá gốc: <s>8.000.000đ</s></div>
-                <div class="price-val">5.000.000<span>VNĐ</span></div>
-                <div class="price-perk" data-i18n="pkg3_perk">🎁 Tặng tên miền .COM/.VN + Lưu trữ 1 năm + Hiệu ứng 3D sản phẩm</div>
-                <ul class="price-features">
-                  <li data-i18n="pkg3_f1">Thiết kế độc quyền theo yêu cầu, hỗ trợ đa ngôn ngữ</li>
-                  <li data-i18n="pkg3_f2">Có sẵn Giỏ hàng, thanh toán chuyển khoản QR &amp; quản lý đơn</li>
-                  <li data-i18n="pkg3_f3">Tích hợp hiệu ứng 3D sản phẩm nổi bật &amp; Blog tự động cập nhật</li>
-                  <li data-i18n="pkg3_f4">Ưu tiên hỗ trợ kỹ thuật 1-1 nhanh chóng trong 12 tháng</li>
-                </ul>
+                <div class="perk-live-item">
+                  <span class="perk-live-num">03</span>
+                  <p data-i18n="pkg1_f3">Gắn sẵn Form nhận đơn, nút gọi/Zalo & bộ đếm lượt truy cập</p>
+                </div>
+                <div class="perk-live-item">
+                  <span class="perk-live-num">04</span>
+                  <p data-i18n="pkg1_f4">Bàn giao nhanh chỉ 2–3 ngày • Hỗ trợ & bảo hành tận tâm</p>
+                </div>
               </div>
-              <button type="button" class="btn btn-outline select-pkg" data-pkg="Website Cao Cấp (5.000.000VNĐ)" data-i18n="pkg3_btn">Nhận ưu đãi gói 5 Triệu</button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. CHUYÊN MỤC BLOG CHUẨN SEO (TÍCH HỢP CALL API BÊN NGOÀI) -->
-      <section id="blog-seo" class="section">
-        <div class="container">
-          <div class="blog-header">
-            <div>
-              <div class="section-label" data-i18n="blog_label">Blog Kiến Thức • Chuẩn Google</div>
-              <h2 class="section-title" data-i18n="blog_title">Kinh nghiệm làm web &amp; bán hàng hiệu quả.</h2>
-              <div class="api-status-bar">
-                <span class="api-dot" id="blog-api-dot"></span>
-                <span id="blog-api-status">Đang kết nối API bài viết mới nhất...</span>
-                <button type="button" id="refresh-blog-api" class="api-refresh-btn" data-i18n="blog_refresh">↻ Tải lại API</button>
-              </div>
-            </div>
-            <div class="blog-filters">
-              <button type="button" class="filter-btn active" data-cat="all" data-i18n="cat_all">Tất cả</button>
-              <button type="button" class="filter-btn" data-cat="Bán hàng Online" data-i18n="cat_sales">Bán hàng Online</button>
-              <button type="button" class="filter-btn" data-cat="Lên Top Google" data-i18n="cat_seo">Lên Top Google</button>
-              <button type="button" class="filter-btn" data-cat="Thiết kế đẹp" data-i18n="cat_design">Thiết kế đẹp</button>
-              <button type="button" class="filter-btn" data-cat="Tin công nghệ (API)" data-i18n="cat_api">Tin công nghệ (API)</button>
-            </div>
-          </div>
-
-          <div id="blog-grid" class="blog-grid reveal"></div>
+    <!-- 4. SECTION ĐỒNG CẢM KHÁCH HÀNG -->
+    <section id="dong-cam" class="section empathy-section">
+      <div class="container">
+        <div class="empathy-head reveal">
+          <div class="section-label" data-i18n="emp_label">Hiểu đúng nỗi lo chủ shop</div>
+          <h2 class="section-title empathy-title" data-i18n-html="emp_title">Làm web giá rẻ nhưng <em>khó dùng</em><br />thì vẫn là lãng phí.</h2>
         </div>
-      </section>
 
-      <!-- 7. CALL ACTION (FORM) -->
-      <section id="dang-ky" class="section">
-        <div class="container cta-grid">
-          <div class="reveal">
-            <div class="section-label" data-i18n="cta_label">Bắt đầu dự án</div>
-            <h2 class="section-title" data-i18n="cta_title">Nhận phương án &amp; báo giá trong 24h.</h2>
-            <p class="hero-desc" style="margin-top:16px;" data-i18n="cta_desc">
-              Không gọi làm phiền. Gửi trực tiếp bản phác thảo giao diện, thời gian hoàn thiện và chi phí rõ ràng nhất.
-            </p>
-          </div>
-
-          <form id="lead-form" class="cta-form reveal" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="name" data-i18n="f_name">Họ và tên *</label>
-                <input id="name" type="text" required placeholder="Nguyễn Minh Anh" data-i18n-placeholder="ph_name" />
-              </div>
-              <div class="field">
-                <label for="phone" data-i18n="f_phone">Số điện thoại / Zalo *</label>
-                <input id="phone" type="tel" required placeholder="0909 123 456" data-i18n-placeholder="ph_phone" />
+        <div class="empathy-grid">
+          <article class="empathy-card reveal">
+            <div class="empathy-3d-box" aria-hidden="true">
+              <div class="m3d-browser">
+                <div class="m3d-bar"><span></span><span></span><span></span></div>
+                <div class="m3d-progress-track"><div class="m3d-progress-fill stuck"></div></div>
+                <div class="m3d-alert-pill">Tải chậm 4.8s • Khách thoát</div>
               </div>
             </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="email" data-i18n="f_email">Email *</label>
-                <input id="email" type="email" required placeholder="name@company.vn" data-i18n-placeholder="ph_email" />
+            <h3 class="empathy-card-title" data-i18n="emp_c1_t">Web chậm, khách rớt nửa chừng</h3>
+            <p class="empathy-card-desc" data-i18n="emp_c1_d">Trang tải ì ạch khiến khách tắt tab trước khi kịp xem giá và nút đặt hàng.</p>
+          </article>
+
+          <article class="empathy-card reveal">
+            <div class="empathy-3d-box" aria-hidden="true">
+              <div class="m3d-phone">
+                <div class="m3d-phone-line short"></div>
+                <div class="m3d-phone-block"></div>
+                <div class="m3d-phone-shift">Lệch khung Mobile</div>
               </div>
-              <div class="field">
-                <label for="package" data-i18n="f_package">Gói quan tâm</label>
-                <select id="package">
-                  <option value="Landing Page (500.000VNĐ)" data-i18n="opt_1">Landing Page — 500.000VNĐ</option>
-                  <option value="Website Doanh Nghiệp (3.000.000VNĐ)" selected data-i18n="opt_2">Website Doanh Nghiệp — 3.000.000VNĐ</option>
-                  <option value="Website Cao Cấp (5.000.000VNĐ)" data-i18n="opt_3">Website Cao Cấp — 5.000.000VNĐ</option>
-                </select>
+            </div>
+            <h3 class="empathy-card-title" data-i18n="emp_c2_t">Vỡ giao diện trên điện thoại</h3>
+            <p class="empathy-card-desc" data-i18n="emp_c2_d">Khách bấm vào link trên Zalo hay Facebook thấy chữ lệch, khó bấm nút mua.</p>
+          </article>
+
+          <article class="empathy-card is-solution reveal">
+            <div class="empathy-3d-box" aria-hidden="true">
+              <div class="m3d-solution-stack">
+                <div class="m3d-sol-badge">Chuẩn 500K • &lt; 1s</div>
+                <div class="m3d-sol-btn">Chốt đơn Zalo / Form</div>
               </div>
+            </div>
+            <h3 class="empathy-card-title" data-i18n="emp_c3_t">Gọn nhẹ, dễ sửa, chốt đơn thẳng</h3>
+            <p class="empathy-card-desc" data-i18n="emp_c3_d">Tối ưu hiển thị trên máy tính lẫn điện thoại, gắn sẵn Zalo/Form nhận khách ngay.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NHẬN PHƯƠNG ÁN & BÁO GIÁ -->
+    <section id="bao-gia" class="cta-compact-section">
+      <div class="container">
+        <div class="quote-box-clean reveal">
+          <div class="quote-clean-left">
+            <div class="section-label" data-i18n="cta_label">Trao đổi trực tiếp</div>
+            <h2 class="quote-clean-title" data-i18n="cta_title">Nhận phương án & báo giá trong 24h.</h2>
+            <p class="quote-clean-desc" data-i18n="cta_desc">Không gọi làm phiền. Để lại SĐT/Zalo hoặc nhắn trực tiếp qua Zalo để nhận bản mẫu & chi phí rõ ràng.</p>
+
+            <div class="direct-zalo-card">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://zalo.me/0909888777" alt="QR Zalo VECTRA Studio" class="direct-qr-img" />
+              <div class="direct-zalo-meta">
+                <span class="direct-zalo-tag" data-i18n="direct_zalo_tag">Zalo / Hotline Studio</span>
+                <div class="direct-zalo-phone">0909 888 777</div>
+                <div class="direct-zalo-btns">
+                  <a href="https://zalo.me/0909888777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="direct_zalo_btn">Nhắn Zalo ngay ↗</a>
+                  <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="0909 888 777" data-i18n="direct_copy_btn">Sao chép SĐT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="cta-form-clean" id="lead-form" novalidate>
+            <div class="field">
+              <label for="phone" data-i18n="f_phone">Số điện thoại / Zalo của bạn *</label>
+              <input id="phone" name="phone" type="tel" data-i18n-placeholder="ph_phone" placeholder="0909 123 456" required />
             </div>
             <div class="field">
-              <label for="note" data-i18n="f_note">Yêu cầu ngắn gọn</label>
-              <textarea id="note" rows="3" placeholder="Ngành nghề kinh doanh, sản phẩm bạn muốn giới thiệu..." data-i18n-placeholder="ph_note"></textarea>
+              <label for="note" data-i18n="f_note">Nhu cầu làm web (tùy chọn)</label>
+              <textarea id="note" name="note" rows="2" data-i18n-placeholder="ph_note" placeholder="Ví dụ: Web bán hàng, quán ăn, spa, dịch vụ..."></textarea>
             </div>
-            <div id="form-msg" class="form-msg"></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="f_submit">Gửi yêu cầu tư vấn miễn phí →</button>
+            <button type="submit" class="btn btn-accent" data-i18n="f_submit">Gửi thông tin nhận báo giá →</button>
+            <div id="form-msg" class="form-msg" role="alert" aria-live="polite"></div>
           </form>
         </div>
-      </section>
-    </main>
-
-    <!-- 8. FOOTER NỔI BẬT -->
-    <footer id="lien-he" class="site-footer">
-      <div class="footer-glow" aria-hidden="true"></div>
-      <div class="container footer-inner">
-        <!-- Prominent Footer CTA Banner -->
-        <div class="footer-banner reveal">
-          <div>
-            <div class="footer-banner-tag" data-i18n="foot_tag">Sẵn sàng bứt phá doanh thu?</div>
-            <h2 class="footer-banner-title" data-i18n-html="foot_title">Sở hữu website chuyên nghiệp chỉ từ <span>500.000VNĐ</span></h2>
-            <p class="footer-banner-desc" data-i18n="foot_desc">Tư vấn tận tâm bằng ngôn ngữ dễ hiểu — Bàn giao nhanh — Bảo hành trọn năm.</p>
-          </div>
-          <div class="footer-banner-actions">
-            <a href="#dang-ky" class="btn btn-accent" data-i18n="foot_btn1">Đăng ký nhận ưu đãi →</a>
-            <button type="button" class="btn btn-outline copy-btn-lg" data-copy="0909888777" data-i18n="foot_btn2">Gọi / Zalo: 0909 888 777</button>
-          </div>
-        </div>
-
-        <div class="footer-grid">
-          <div class="contact-box highlight">
-            <div class="contact-label" data-i18n="c1_label">Hotline / Zalo hỗ trợ nhanh</div>
-            <div class="contact-val">0909 888 777</div>
-            <p class="contact-sub" data-i18n="c1_sub">Phản hồi trong 15 phút • Tư vấn 1-1 miễn phí</p>
-            <button type="button" class="copy-btn" data-copy="0909888777" data-i18n="c1_btn">📋 Sao chép số điện thoại</button>
-          </div>
-          <div class="contact-box">
-            <div class="contact-label" data-i18n="c2_label">Email nhận yêu cầu</div>
-            <div class="contact-val">hello@vectra.vn</div>
-            <p class="contact-sub" data-i18n="c2_sub">Gửi mẫu tham khảo hoặc báo giá doanh nghiệp</p>
-            <button type="button" class="copy-btn" data-copy="hello@vectra.vn" data-i18n="c2_btn">📋 Sao chép email</button>
-          </div>
-          <div class="contact-box">
-            <div class="contact-label" data-i18n="c3_label">Văn phòng làm việc</div>
-            <div class="contact-val" data-i18n="c3_val">TP. HCM • Biên Hòa</div>
-            <p class="contact-sub" data-i18n="c3_sub">Hỗ trợ gặp trực tiếp &amp; họp Online toàn quốc</p>
-          </div>
-          <div class="contact-box">
-            <div class="contact-label" data-i18n="c4_label">Thời gian hỗ trợ</div>
-            <div class="contact-val" data-i18n="c4_val">Thứ 2 – Thứ 7</div>
-            <p class="contact-sub" data-i18n="c4_sub">08:30 – 18:00 (Hỗ trợ sự cố 24/7)</p>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <div class="footer-brand-row">
-            <span class="brand-dot"></span>
-            <strong>VECTRA® DIGITAL STUDIO</strong>
-            <span data-i18n="foot_copy">— Thiết kế Website Chuyên Nghiệp &amp; Dễ Lên Top Google © 2026</span>
-          </div>
-          <div class="footer-nav-links">
-            <a href="#giai-phap" class="nav-link" data-i18n="nav_pricing">Bảng giá</a>
-            <a href="#ai-builder" class="nav-link" data-i18n="fnav_cases">Mẫu web</a>
-            <a href="#blog-seo" class="nav-link" data-i18n="fnav_blog">Blog</a>
-            <a href="#gioi-thieu" class="nav-link footer-top-btn" data-i18n="fnav_top">Về đầu trang ↑</a>
-          </div>
-        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <!-- Full-Screen SEO Blog Article Reader -->
-  <div id="blog-reader" class="blog-reader-overlay" role="dialog" aria-modal="true">
-    <div class="blog-article-container">
-      <div class="article-topbar">
-        <span id="article-meta">BLOG KIẾN THỨC</span>
-        <button type="button" id="close-reader" class="btn btn-outline btn-sm" data-i18n="close_reader">Đóng ✕</button>
-      </div>
-      <article id="article-content" class="article-content"></article>
-    </div>
-  </div>
-
-  <!-- Modal Chọn Gói Website (Form nhanh + Zalo) -->
-  <div id="pkg-modal" class="pkg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pkg-modal-title">
+  <!-- MODAL TƯ VẤN NHANH -->
+  <div class="pkg-modal-overlay" id="pkg-modal" role="dialog" aria-modal="true" aria-labelledby="pkg-modal-title">
     <div class="pkg-modal-card">
-      <button type="button" id="pkg-modal-close" class="pkg-modal-close" aria-label="Đóng">✕</button>
+      <button type="button" class="pkg-modal-close" id="pkg-modal-close" aria-label="Đóng">✕</button>
       <div class="pkg-modal-grid">
         <div class="pkg-modal-form-col">
-          <span id="pkg-modal-badge" class="pkg-selected-pill">Gói đã chọn</span>
-          <h3 id="pkg-modal-title" class="pkg-modal-title" data-i18n="modal_title">Để lại thông tin nhận tư vấn ngay</h3>
-          <p class="pkg-modal-sub" data-i18n="modal_sub">Chỉ cần Tên và Số điện thoại, chúng tôi sẽ liên hệ gửi mẫu giao diện phù hợp trong 15 phút.</p>
-
+          <span class="pkg-selected-pill" id="pkg-modal-badge">Website 500K</span>
+          <h3 class="pkg-modal-title" id="pkg-modal-title" data-i18n="modal_title">Để lại yêu cầu & số điện thoại ngay</h3>
+          <p class="pkg-modal-sub" data-i18n="modal_sub">Nhập yêu cầu của bạn và số điện thoại/Zalo — chúng tôi sẽ gửi phương án & báo giá nhanh nhất.</p>
           <form id="pkg-quick-form" class="pkg-quick-form" novalidate>
             <div class="field">
-              <label for="pkg-name" data-i18n="f_name">Họ và tên *</label>
-              <input id="pkg-name" type="text" required placeholder="Nguyễn Minh Anh" data-i18n-placeholder="ph_name" />
+              <label for="pkg-phone" data-i18n="f_phone">Số điện thoại / Zalo của bạn *</label>
+              <input type="tel" id="pkg-phone" name="phone" data-i18n-placeholder="ph_phone" placeholder="0909 123 456" required />
             </div>
             <div class="field">
-              <label for="pkg-phone" data-i18n="f_phone">Số điện thoại / Zalo *</label>
-              <input id="pkg-phone" type="tel" required placeholder="0909 123 456" data-i18n-placeholder="ph_phone" />
+              <label for="pkg-req" data-i18n="modal_req_label">Yêu cầu chi tiết *</label>
+              <textarea id="pkg-req" name="requirement" rows="3" data-i18n-placeholder="modal_req_ph" placeholder="Ví dụ: Làm website đồ ăn có menu món, combo và đặt bàn..." required></textarea>
             </div>
-            <div id="pkg-form-msg" class="form-msg"></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="modal_submit">Gửi thông tin ngay →</button>
+            <button type="submit" class="btn btn-accent" data-i18n="modal_submit">Gửi yêu cầu ngay →</button>
+            <div id="pkg-form-msg" class="form-msg" role="alert" aria-live="polite"></div>
           </form>
         </div>
-
         <div class="pkg-modal-zalo-col">
-          <div class="pkg-zalo-head" data-i18n="modal_zalo_head">Hoặc nhắn trực tiếp qua Zalo</div>
+          <div class="pkg-zalo-head" data-i18n="modal_zalo_head">Liên hệ trực tiếp Studio VECTRA®</div>
           <div class="pkg-zalo-qr-wrap">
-            <img src="assets/zalo-qr.svg" alt="Mã QR Zalo VECTRA" class="pkg-zalo-qr" />
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://zalo.me/0909888777" alt="QR Zalo VECTRA Studio" class="pkg-zalo-qr" />
           </div>
           <div class="pkg-zalo-info">
-            <span class="pkg-zalo-label" data-i18n="modal_zalo_label">Số Zalo của tôi</span>
+            <span class="pkg-zalo-label" data-i18n="modal_zalo_label">SĐT & Zalo Studio:</span>
             <strong class="pkg-zalo-num">0909 888 777</strong>
+            <span class="pkg-zalo-sub">hello@vectra.vn</span>
           </div>
           <div class="pkg-zalo-actions">
-            <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="0909888777" data-i18n="modal_zalo_copy">📋 Sao chép số</button>
-            <a href="https://zalo.me/0909888777" target="_blank" rel="noopener" class="btn btn-zalo btn-sm" data-i18n="modal_zalo_chat">💬 Mở Zalo ngay</a>
+            <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="0909 888 777" data-i18n="modal_zalo_copy">📋 Sao chép SĐT/Zalo</button>
+            <a href="https://zalo.me/0909888777" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm" data-i18n="modal_zalo_chat">💬 Mở Zalo ngay</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast"></div>
+  <!-- 6. FOOTER GỌN GÀNG -->
+  <footer id="lien-he" class="site-footer-compact">
+    <div class="container footer-compact-inner">
+      <div class="footer-compact-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark"></span>
+          <span>VECTRA<sup class="brand-reg">®</sup></span>
+        </a>
+        <span class="footer-compact-sub" data-i18n="foot_short_sub">Thiết kế website trọn gói 500K • © 2026</span>
+      </div>
+
+      <div class="footer-compact-links">
+        <a href="https://zalo.me/0909888777" target="_blank" rel="noopener noreferrer" class="footer-item-link">Zalo: 0909 888 777</a>
+        <span class="footer-item-muted">hello@vectra.vn</span>
+        <span class="footer-item-muted" data-i18n="c3_val">TP. HCM • Biên Hòa</span>
+        <a href="#top" class="footer-top-link" data-i18n="fnav_top">Đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js + Vanta.js NET CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
