@@ -12,7 +12,9 @@
 
   <script>
     if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
+      try {
+        history.scrollRestoration = 'manual';
+      } catch (_) {}
     }
     window.scrollTo(0, 0);
   </script>
@@ -24,13 +26,16 @@
     rel="stylesheet"
   />
 
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <!-- Thêm vào <head> sau lucide -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="light-theme">
-  <!-- Thanh tiến trình cuộn -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Header MacBook Frosted Dock -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="#top" class="brand-logo" aria-label="VECTRA® Trang chủ">
@@ -83,9 +88,14 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
     <section id="gioi-thieu" class="hero-section">
       <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-3d-bg" aria-hidden="true">
+        <span class="shape-3d shape-cube"></span>
+        <span class="shape-3d shape-ring"></span>
+        <span class="shape-3d shape-orb"></span>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-top-badges">
@@ -94,62 +104,57 @@
           </div>
 
           <h1 class="hero-title" data-i18n-html="hero_title">
-            Biến khách ghé thăm<br />thành <em>khách mua hàng</em>
-          </h1>
+  Biến khách ghé thăm<br />thành <em class="hero-accent-nowrap">khách mua hàng</em>
+</h1>
 
           <p class="hero-desc" data-i18n="hero_desc">
             Thiết kế đẹp mắt, dễ lên Top Google và mở trang chưa tới 1 giây — giúp thương hiệu của bạn tạo niềm tin ngay từ lần đầu khách ghé thăm.
           </p>
 
-          <div class="hero-site-switcher" role="tablist" aria-label="Chọn mẫu website xem thử">
-            <button type="button" class="site-pill active" data-site-idx="0" data-i18n="hero_pill_food">1. Đồ ăn</button>
-            <button type="button" class="site-pill" data-site-idx="1" data-i18n="hero_pill_fitness">2. Fitness</button>
-            <button type="button" class="site-pill" data-site-idx="2" data-i18n="hero_pill_delivery">3. Giao hàng</button>
+          <div class="hero-site-switcher">
             <button
               type="button"
-              class="site-pill is-consult select-pkg"
-              data-pkg="Website 500K (Free Host + 1 Năm Tên Miền)"
-              data-i18n="hero_pill_consult"
+              id="btn-500k-scroll-form"
+              class="site-pill is-500k-cta"
+              data-i18n="hero_pill_500k"
             >
-              + Tư vấn
+              <i data-lucide="sparkles"></i>
+              <span>Chỉ với 500k</span>
             </button>
           </div>
+        </div>
 
+        <div class="hero-visual">
           <div id="hero-search-trigger" class="hero-search-bar" role="button" tabindex="0">
             <span class="search-dot" aria-hidden="true">●</span>
             <span id="hero-search-typed" class="search-typed-text"></span>
             <span class="search-hint">↗</span>
           </div>
-        </div>
 
-        <div class="hero-visual">
           <div id="ai-fan-stage" class="ai-fan-stage" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- Thực trạng & Giải pháp (Marquee) -->
-    <section id="van-de" class="section-block problems-section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow" data-i18n="ol_label">Thực trạng &amp; Giải pháp</span>
-          <h2 class="section-title" data-i18n-html="ol_title">
-            Một giải pháp trọn vẹn<br />cho <em>mọi điểm nghẽn</em>
-          </h2>
-          <a href="#goi-500k" class="btn-secondary-sm" data-i18n="ol_cta_btn">Xem gói 500K ngay</a>
-        </div>
-      </div>
+    <section id="van-de" class="section-block smash-section">
+  <div class="container">
+    <div class="section-head is-centered-single">
+      <span class="section-eyebrow">Thực trạng &amp; Giải pháp</span>
+      <h2 class="section-title ol-single-line-title">
+        Một giải pháp trọn vẹn cho <em>mọi điểm nghẽn</em>
+      </h2>
+      <button type="button" id="btn-van-de-500k-form" class="ol-500k-cta-btn">
+        <i data-lucide="sparkles"></i>
+        <span>Chỉ với 500k</span>
+      </button>
+    </div>
 
-      <div id="ol-marquee-viewport" class="ol-marquee-viewport" aria-label="Danh sách vấn đề và giải pháp">
-        <div id="ol-marquee-track" class="ol-marquee-track">
-          <div id="ol-group-primary" class="ol-marquee-group"></div>
-          <div id="ol-group-clone" class="ol-marquee-group" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
+    <div id="smash-grid" class="smash-grid"></div>
+  </div>
+</section>
 
-    <!-- Gói 500K & Quà tặng -->
-    <section id="goi-500k" class="section-block pricing-section">
+
+    <section id="goi-500k" class="section-block">
       <div class="container">
         <div class="pricing-header-center">
           <span class="section-eyebrow" data-i18n="sol_label">Gói duy nhất • Minh bạch chi phí</span>
@@ -220,10 +225,9 @@
       </div>
     </section>
 
-    <!-- Form nhận báo giá -->
-    <section id="nhan-bao-gia" class="section-block consult-section">
+    <section id="nhan-bao-gia" class="section-block">
       <div class="container consult-grid">
-        <div class="consult-info">
+        <div>
           <span class="section-eyebrow" data-i18n="cta_label">Trao đổi trực tiếp</span>
           <h2 class="section-title" data-i18n="cta_title">Nhận phương án &amp; báo giá trong 24h.</h2>
           <p class="consult-desc" data-i18n="cta_desc">
@@ -291,10 +295,9 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer id="lien-he" class="site-footer-compact">
     <div class="container footer-inner">
-      <div class="footer-brand-col">
+      <div>
         <a href="#top" class="brand-logo">
           <span class="brand-mark">V</span>
           <span class="brand-name">VECTRA<span>®</span></span>
@@ -302,17 +305,16 @@
         <p class="footer-sub" data-i18n="foot_short_sub">Thiết kế website trọn gói 500K • © 2026</p>
       </div>
 
-      <div class="footer-area-col">
+      <div>
         <strong data-i18n="c3_val">TP. HCM • Biên Hòa</strong>
       </div>
 
-      <div class="footer-nav-col">
+      <div>
         <a href="#top" class="footer-top-link" data-i18n="fnav_top">Đầu trang ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Modal đặt gói nhanh -->
   <div id="pkg-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pkg-modal-title">
     <div class="modal-card">
       <button type="button" id="pkg-modal-close" class="modal-close" aria-label="Đóng cửa sổ">✕</button>
@@ -322,7 +324,7 @@
         Nhập yêu cầu của bạn và số điện thoại/Zalo — chúng tôi sẽ gửi phương án &amp; báo giá nhanh nhất.
       </p>
 
-      <form id="pkg-quick-form" class="modal-form" novalidate>
+      <form id="pkg-quick-form" novalidate>
         <div class="form-field">
           <label for="pkg-phone" data-i18n="f_phone">Số điện thoại / Zalo của bạn *</label>
           <input
@@ -383,7 +385,6 @@
     </div>
   </div>
 
-  <!-- Toast thông báo -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js" defer></script>
