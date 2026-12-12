@@ -1,9 +1,31 @@
 /* =========================================================
-   VECTRA® — Soft Aurora & Flowing Light Ribbons Background
-   + Bilingual i18n + Hero Fan + Marquee + 3D Headline + Modal
+   VECTRA® — Smooth Page Load + MacBook Frosted Dock Nav
+   + Hero Fan + Marquee + i18n + Modal
    ========================================================= */
 
-let currentLang = localStorage.getItem('vectra_lang') === 'en' ? 'en' : 'vi';
+let currentLang = 'vi';
+try {
+  if (localStorage.getItem('vectra_lang') === 'en') currentLang = 'en';
+} catch (_) {}
+
+function lockTopPositionBeforeReveal() {
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+  const prevBehavior = htmlEl.style.scrollBehavior;
+
+  htmlEl.style.scrollBehavior = 'auto';
+  window.scrollTo(0, 0);
+  htmlEl.scrollTop = 0;
+  if (bodyEl) bodyEl.scrollTop = 0;
+  htmlEl.style.scrollBehavior = prevBehavior;
+}
+
+if ('scrollRestoration' in history) {
+  try {
+    history.scrollRestoration = 'manual';
+  } catch (_) {}
+}
+lockTopPositionBeforeReveal();
 
 const i18n = {
   vi: {
@@ -11,15 +33,13 @@ const i18n = {
     nav_intro: 'Giới thiệu',
     nav_pain: 'Vấn đề',
     nav_pricing: 'Gói 500K',
-    nav_empathy: 'Đồng cảm',
     nav_consult: 'Báo giá',
     nav_contact: 'Liên hệ',
     nav_cta: 'Bắt đầu dự án',
     mnav_consult: 'Nhận báo giá',
-    hero_title: 'Biến khách ghé thăm<br />thành <em>khách mua hàng</em><br />ngay trên website',
+    hero_title: 'Biến khách ghé thăm<br />thành <em>khách mua hàng</em>',
     hero_desc: 'Thiết kế đẹp mắt, dễ lên Top Google và mở trang chưa tới 1 giây — giúp thương hiệu của bạn tạo niềm tin ngay từ lần đầu khách ghé thăm.',
-    hero_cta_1: 'Nhận báo giá 24h',
-    hero_cta_2: 'Xem gói 500K',
+    hero_500k_tag: 'Chỉ với 500k',
     hero_proof: '500+ website đã bàn giao',
     hero_pill_consult: '+ Tư vấn',
     hero_pill_food: '1. Đồ ăn',
@@ -27,36 +47,24 @@ const i18n = {
     hero_pill_delivery: '3. Giao hàng',
     ol_label: 'Thực trạng & Giải pháp',
     ol_title: 'Một giải pháp trọn vẹn<br />cho <em>mọi điểm nghẽn</em>',
-    ol_stream_run: 'Đang chạy: Trái → Phải',
-    ol_stream_paused: 'Đã tạm dừng',
-    ol_pause: '⏸ Tạm dừng',
-    ol_resume: '▶ Chạy tiếp',
-    ol_bottom_note: 'Rê chuột hoặc chạm vào thẻ để tạm dừng • Gọn, sắc nét, dễ đọc.',
     ol_cta_btn: 'Xem gói 500K ngay',
     sol_label: 'Gói duy nhất • Minh bạch chi phí',
-    promo_pill: 'TRỌN GÓI 500K • TẶNG SSL, ZALO/MESSENGER & BẢO HÀNH',
+    promo_pill: 'TRỌN GÓI 500K • FREE HOST & TẶNG 1 NĂM TÊN MIỀN',
     title_500k_3d: 'Làm website chỉ <span class="num-3d-pop">500K</span>',
-    sub_500k_3d: 'Chuẩn đẹp, tốc độ dưới 1 giây, không phát sinh chi phí ẩn.',
+    sub_500k_3d: 'Trọn gói chỉ 500K • Tặng Free Host & Miễn phí 1 năm tên miền.',
     currency_vnd: 'VNĐ',
-    chip_one_time: 'Thanh toán 1 lần',
-    pkg1_tag: 'GÓI TIÊU CHUẨN • BÀN GIAO 2–3 NGÀY',
-    pkg1_badge: 'Tiết kiệm 65%',
-    pkg1_name: 'Website Bán Hàng Trọn Gói',
-    pkg1_compare: 'Giá gốc: <s>1.500.000đ</s>',
-    pkg1_perk: '🎁 Tặng nút Zalo/Messenger + 1 banner riêng + Chuẩn Mobile & tốc độ <1s',
-    pkg1_f1: 'Giao diện sắc nét chuẩn UI/UX, tối ưu chốt đơn ngay trên trang',
-    pkg1_f2: 'Mượt mà mọi điện thoại & mở trang nhanh dưới 1 giây',
-    pkg1_f3: 'Gắn sẵn Form nhận đơn, nút gọi/Zalo & bộ đếm lượt truy cập',
-    pkg1_f4: 'Bàn giao nhanh chỉ 2–3 ngày • Hỗ trợ & bảo hành tận tâm',
-    pkg1_btn: 'Đặt làm Website 500K ngay →',
-    emp_label: 'Hiểu đúng nỗi lo chủ shop',
-    emp_title: 'Làm web giá rẻ nhưng <em>khó dùng</em><br />thì vẫn là lãng phí.',
-    emp_c1_t: 'Web chậm, khách rớt nửa chừng',
-    emp_c1_d: 'Trang tải ì ạch khiến khách tắt tab trước khi kịp xem giá và nút đặt hàng.',
-    emp_c2_t: 'Vỡ giao diện trên điện thoại',
-    emp_c2_d: 'Khách bấm vào link trên Zalo hay Facebook thấy chữ lệch, khó bấm nút mua.',
-    emp_c3_t: 'Gọn nhẹ, dễ sửa, chốt đơn thẳng',
-    emp_c3_d: 'Tối ưu hiển thị trên máy tính lẫn điện thoại, gắn sẵn Zalo/Form nhận khách ngay.',
+    chip_one_time: 'Đóng 1 lần',
+    pkg1_tag: 'TRỌN GÓI 500K',
+    pkg1_badge: 'Ưu đãi đặc biệt',
+    pkg1_name: 'Website Trọn Gói 500K',
+    pkg1_perk: '🎁 Tặng Free Host + Miễn phí 1 năm tên miền',
+    pkg1_btn: 'Chốt gói 500K + Nhận quà ngay →',
+    gift_badge: 'QUÀ TẶNG KÈM GÓI 500K',
+    gift_host_title: 'FREE HOST',
+    gift_host_sub: 'Chạy ổn định, sẵn sàng hoạt động',
+    gift_domain_title: '1 NĂM TÊN MIỀN',
+    gift_domain_sub: 'Miễn phí năm đầu sử dụng',
+    gift_note: 'Đưa website lên mạng nhanh gọn, không lo tốn thêm chi phí khởi tạo ban đầu.',
     cta_label: 'Trao đổi trực tiếp',
     cta_title: 'Nhận phương án & báo giá trong 24h.',
     cta_desc: 'Không gọi làm phiền. Để lại SĐT/Zalo hoặc nhắn trực tiếp qua Zalo để nhận bản mẫu & chi phí rõ ràng.',
@@ -92,15 +100,13 @@ const i18n = {
     nav_intro: 'Overview',
     nav_pain: 'Challenges',
     nav_pricing: '500K Plan',
-    nav_empathy: 'Empathy',
     nav_consult: 'Quote',
     nav_contact: 'Contact',
     nav_cta: 'Start a Project',
     mnav_consult: 'Get a Quote',
-    hero_title: 'Turn website visitors<br />into <em>paying buyers</em><br />in seconds',
+    hero_title: 'Turn website visitors<br />into <em>paying buyers</em>',
     hero_desc: 'Bespoke aesthetics, top Google rankings, and sub-second page loads — helping your brand earn instant customer trust from the very first click.',
-    hero_cta_1: 'Get a 24h Quote',
-    hero_cta_2: 'See 500K Plan',
+    hero_500k_tag: 'Just 500K',
     hero_proof: '500+ websites delivered',
     hero_pill_consult: '+ Consult',
     hero_pill_food: '1. Food',
@@ -108,36 +114,24 @@ const i18n = {
     hero_pill_delivery: '3. Delivery',
     ol_label: 'Problems & Solutions',
     ol_title: 'One complete solution<br />for <em>every conversion leak</em>',
-    ol_stream_run: 'Running: Left → Right',
-    ol_stream_paused: 'Paused',
-    ol_pause: '⏸ Pause',
-    ol_resume: '▶ Resume',
-    ol_bottom_note: 'Hover or touch any card to pause • Crisp, minimal, easy to scan.',
     ol_cta_btn: 'See 500K Plan now',
     sol_label: 'Single Plan • Clear Pricing',
-    promo_pill: 'ALL-IN 500K • FREE SSL, ZALO/CHAT & WARRANTY',
+    promo_pill: 'ALL-IN 500K • FREE HOST & 1-YEAR FREE DOMAIN',
     title_500k_3d: 'Website for just <span class="num-3d-pop">500K</span>',
-    sub_500k_3d: 'Crisp UI, sub-1s loading, zero hidden fees.',
+    sub_500k_3d: 'All-in 500K • Free Host & 1-Year Free Domain included.',
     currency_vnd: 'VND',
     chip_one_time: 'One-time fee',
-    pkg1_tag: 'STANDARD PLAN • 2–3 DAY DELIVERY',
-    pkg1_badge: 'Save 65%',
-    pkg1_name: 'All-In Sales Website',
-    pkg1_compare: 'Regular: <s>1,500,000đ</s>',
-    pkg1_perk: '🎁 Free Zalo/Messenger chat + 1 custom banner + Mobile-first & <1s speed',
-    pkg1_f1: 'Crisp UI/UX layout engineered to convert visitors fast',
-    pkg1_f2: 'Smooth across all phones & sub-second page loading',
-    pkg1_f3: 'Ready-to-use inquiry form, Zalo/call buttons & visit counter',
-    pkg1_f4: 'Fast 2–3 day delivery • Friendly support & warranty',
-    pkg1_btn: 'Order 500K Website Now →',
-    emp_label: 'Real Shop Pain Points',
-    emp_title: 'Cheap websites that are <em>hard to use</em><br />still cost you sales.',
-    emp_c1_t: 'Slow load, visitors bounce early',
-    emp_c1_d: 'Sluggish pages make buyers close the tab before seeing your offer or order button.',
-    emp_c2_t: 'Broken layout on mobile screens',
-    emp_c2_d: 'Links opened from Zalo or social apps look misaligned and hard to tap.',
-    emp_c3_t: 'Lightweight, easy to edit, direct orders',
-    emp_c3_d: 'Clean layout on desktop and mobile with ready Zalo & inquiry buttons.',
+    pkg1_tag: 'ALL-IN 500K',
+    pkg1_badge: 'Special Bonus',
+    pkg1_name: '500K All-In Website',
+    pkg1_perk: '🎁 Free Host + 1-Year Free Domain included',
+    pkg1_btn: 'Claim 500K + Free Gifts →',
+    gift_badge: 'INCLUDED BONUSES',
+    gift_host_title: 'FREE HOST',
+    gift_host_sub: 'Stable hosting, ready to launch',
+    gift_domain_title: '1-YEAR DOMAIN',
+    gift_domain_sub: 'Free for the first year',
+    gift_note: 'Get your website live fast without extra initial setup fees.',
     cta_label: 'Direct Contact',
     cta_title: 'Get a plan & quote within 24h.',
     cta_desc: 'Zero spam calls. Leave your phone/Zalo or message us directly on Zalo for samples & exact pricing.',
@@ -174,238 +168,10 @@ function t(key) {
   return (i18n[currentLang] && i18n[currentLang][key]) || i18n.vi[key] || '';
 }
 
-// 1. Soft Aurora & Flowing Light Ribbons (No stars/dots clutter, smooth & light)
-(function initAuroraRibbonBackground() {
-  const container = document.getElementById('vanta-bg');
-  if (!container) return;
-
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
-
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  container.innerHTML = '';
-  container.appendChild(canvas);
-
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let rafId = null;
-  let time = 0;
-
-  const ribbons = [
-    {
-      yRatio: 0.28,
-      amp: 58,
-      freq: 0.0024,
-      speed: 0.00055,
-      phase: 0.2,
-      lineWidth: 2.2,
-      stroke: 'rgba(251, 146, 60, 0.34)',
-      glowColor: 'rgba(234, 88, 12, 0.14)',
-    },
-    {
-      yRatio: 0.52,
-      amp: 72,
-      freq: 0.0019,
-      speed: 0.00042,
-      phase: 2.1,
-      lineWidth: 1.8,
-      stroke: 'rgba(56, 189, 248, 0.28)',
-      glowColor: 'rgba(56, 189, 248, 0.1)',
-    },
-    {
-      yRatio: 0.76,
-      amp: 50,
-      freq: 0.0028,
-      speed: 0.00065,
-      phase: 4.0,
-      lineWidth: 1.6,
-      stroke: 'rgba(249, 115, 22, 0.26)',
-      glowColor: 'rgba(234, 88, 12, 0.12)',
-    },
-  ];
-
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function drawAuroraOrbs() {
-    const pulseX = width * (0.22 + Math.sin(time * 0.4) * 0.06);
-    const pulseY = height * (0.24 + Math.cos(time * 0.35) * 0.05);
-
-    const gradA = ctx.createRadialGradient(pulseX, pulseY, 10, pulseX, pulseY, Math.max(width, height) * 0.34);
-    gradA.addColorStop(0, 'rgba(234, 88, 12, 0.14)');
-    gradA.addColorStop(1, 'rgba(234, 88, 12, 0)');
-    ctx.fillStyle = gradA;
-    ctx.fillRect(0, 0, width, height);
-
-    const rightX = width * (0.78 + Math.cos(time * 0.3) * 0.05);
-    const rightY = height * (0.62 + Math.sin(time * 0.28) * 0.05);
-    const gradB = ctx.createRadialGradient(rightX, rightY, 10, rightX, rightY, Math.max(width, height) * 0.32);
-    gradB.addColorStop(0, 'rgba(56, 189, 248, 0.11)');
-    gradB.addColorStop(1, 'rgba(56, 189, 248, 0)');
-    ctx.fillStyle = gradB;
-    ctx.fillRect(0, 0, width, height);
-  }
-
-  function drawRibbons() {
-    const step = width < 768 ? 18 : 12;
-
-    ribbons.forEach((rb) => {
-      const baseY = height * rb.yRatio;
-
-      ctx.beginPath();
-      for (let x = 0; x <= width + step; x += step) {
-        const y =
-          baseY +
-          Math.sin(x * rb.freq + time * (rb.speed * 1000) + rb.phase) * rb.amp +
-          Math.cos(x * rb.freq * 0.55 - time * 0.45) * (rb.amp * 0.35);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-
-      ctx.lineWidth = rb.lineWidth * 7;
-      ctx.strokeStyle = rb.glowColor;
-      ctx.stroke();
-
-      ctx.lineWidth = rb.lineWidth;
-      ctx.strokeStyle = rb.stroke;
-      ctx.stroke();
-    });
-  }
-
-  function renderFrame() {
-    ctx.clearRect(0, 0, width, height);
-    drawAuroraOrbs();
-    drawRibbons();
-  }
-
-  function loop() {
-    if (document.hidden) {
-      rafId = null;
-      return;
-    }
-    time += 0.016;
-    renderFrame();
-    rafId = window.requestAnimationFrame(loop);
-  }
-
-  function startLoop() {
-    if (rafId === null && !document.hidden) {
-      rafId = window.requestAnimationFrame(loop);
-    }
-  }
-
-  function stopLoop() {
-    if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  }
-
-  resizeCanvas();
-  renderFrame();
-  startLoop();
-
-  window.addEventListener('resize', () => {
-    resizeCanvas();
-    renderFrame();
-  }, { passive: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopLoop();
-    else startLoop();
-  });
-})();
-
-// 2. Scroll Progress, Header & Mobile Menu (rAF throttled)
-const progressBar = document.getElementById('scroll-progress');
-const siteHeader = document.querySelector('.site-header');
-const navLinks = document.querySelectorAll('.nav-desktop .nav-link, .mobile-menu .nav-link');
-const sections = document.querySelectorAll('main section[id], footer[id]');
-let scrollRafId = null;
-
-function updateOnScroll() {
-  scrollRafId = null;
-  const scrollY = window.scrollY;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  if (progressBar) progressBar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-
-  if (siteHeader) {
-    siteHeader.classList.toggle('scrolled', scrollY > 20);
-  }
-
-  let currentId = '';
-  const offset = 120;
-  sections.forEach((sec) => {
-    if (scrollY >= sec.offsetTop - offset) {
-      currentId = sec.getAttribute('id') || '';
-    }
-  });
-  if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20) {
-    currentId = 'lien-he';
-  }
-  navLinks.forEach((link) => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-  });
-}
-
-function requestScrollUpdate() {
-  if (scrollRafId === null) {
-    scrollRafId = window.requestAnimationFrame(updateOnScroll);
-  }
-}
-
-window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-updateOnScroll();
-
-const mobileToggle = document.getElementById('mobile-toggle');
-const mobileMenu = document.getElementById('mobile-menu');
-if (mobileToggle && mobileMenu) {
-  function setMobileMenu(isOpen) {
-    mobileMenu.classList.toggle('open', isOpen);
-    if (siteHeader) siteHeader.classList.toggle('menu-open', isOpen);
-    mobileToggle.textContent = isOpen ? '✕' : '☰';
-    mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-
-  mobileToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = mobileMenu.classList.contains('open');
-    setMobileMenu(!isOpen);
-  });
-
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMobileMenu(false));
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!mobileMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-      setMobileMenu(false);
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1024 && mobileMenu.classList.contains('open')) {
-      setMobileMenu(false);
-    }
-  }, { passive: true });
-}
-
-// 3. Hero Right: 3-Website Search & Fan
 const showcaseSites = {
   vi: [
     {
       searchText: 'Đồ ăn: Chạm là thèm, mở là đặt',
-      badge: 'Mẫu Đồ ăn',
       pubText: 'Đã xuất bản',
       left: {
         avatar: '🍜',
@@ -445,146 +211,135 @@ const showcaseSites = {
         topRight: 'CHI TIẾT MÓN',
         title: 'Mì Ý Sốt Kem<br/><em>Nấm Tươi</em>',
         image: 'assets/demo-healthy.jpg',
-        circleVal: '68K',
-        circleLab: 'SIZE L',
-        r1Left: 'Thêm phô mai đút lò',
-        r1Right: '+14.000đ',
-        r2Left: 'Thêm trà đào cam sả',
-        r2Right: '+18.000đ',
-        addBtn: '+ Thêm vào giỏ món',
-        requestLabel: 'Website Đồ ăn — Page inside chi tiết món',
+        price: '49K',
+        unit: '1 phần',
+        r1: ['Topping', '+Phô mai, xúc xích'],
+        r2: ['Giao nhanh', '20–30 phút'],
+        r3: ['Combo', 'Giảm 15% nhóm 3+'],
+        addBtn: '+ Thêm vào giỏ đặt ngay',
+        requestLabel: 'Website Đồ ăn — Đặt món',
       },
     },
     {
-      searchText: 'Fitness: Giữ dáng gọn, giữ nhịp đều',
-      badge: 'Mẫu Fitness',
+      searchText: 'Fitness: Đặt lịch tập PT & lớp nhóm 1 chạm',
       pubText: 'Đã xuất bản',
-      isFitness: true,
       left: {
         kicker: 'NHẬT KÝ TẬP',
-        session: 'BUỔI #18',
-        titleTop: 'NHỊP TẬP',
-        titleSub: 'THỰC CHIẾN',
+        session: 'Buổi #14',
+        headingTop: 'Lịch tập',
+        headingSub: 'rõ ràng từng buổi',
         image: 'assets/gym-left.jpg',
-        badge: 'FORM CHUẨN 💪',
-        rows: [
-          { label: 'Squat & Deadlift', val: '4 hiệp' },
-          { label: 'Nhịp tim TB', val: '138 bpm' },
-          { label: 'Tuân thủ lịch', val: '94%' },
-        ],
-        requestLabel: 'Website Fitness — Trang phụ Nhật ký tập',
+        badge: 'Form chuẩn • An toàn',
+        r1: ['Khởi động', '10 phút'],
+        r2: ['Tập chính', '45 phút'],
+        r3: ['Hồi phục', '10 phút'],
+        requestLabel: 'Website Fitness — Nhật ký tập',
       },
       center: {
-        topName: 'APEX FITNESS',
+        topName: 'VECTRA FIT',
         image: 'assets/demo-gym.jpg',
-        title: 'Apex Fitness Studio',
-        cta: 'Khóa tập luyện • Từ 499K',
-        s1Val: '12',
-        s1Lab: 'tuần tập',
-        s2Val: '36',
-        s2Lab: 'buổi PT',
-        s3Val: '4.9★',
-        s3Lab: 'học viên',
-        thumbImg: 'assets/demo-gym.jpg',
-        statBig: '30',
-        statLab: 'ngày',
+        title: 'Tập Luyện Bền Vững Cùng HLV 1-1',
+        cta: 'Đăng ký buổi tập thử miễn phí',
+        s1Val: '45p',
+        s1Lab: 'mỗi buổi',
+        s2Val: '12+',
+        s2Lab: 'HLV chuẩn',
+        s3Val: '100%',
+        s3Lab: 'theo dõi',
+        thumbImg: 'assets/gym-left.jpg',
+        statBig: '96%',
+        statLab: 'duy trì',
         floatCta: 'Làm Web Fitness ngay ↗',
         requestLabel: 'Website Fitness — Trang chủ',
       },
       right: {
-        topLeft: 'ĐẶT LỊCH',
-        topRight: 'THỨ 5',
-        title: 'Chốt Lịch<br/><em>Buổi Tập</em>',
+        topLeft: 'ĐẶT LỊCH PT',
+        topRight: 'HÔM NAY',
+        title: 'Giữ slot tập<br/><em>đúng giờ</em>',
         image: 'assets/gym-right.jpg',
-        coachTag: 'HLV Minh Khang',
-        slots: [
-          { time: '06:30', active: false },
-          { time: '17:30', active: true },
-          { time: '19:00', active: false },
-        ],
-        confirmBtn: 'Chốt lịch 17:30 →',
-        requestLabel: 'Website Fitness — Trang phụ Chốt lịch tập',
+        coach: 'HLV Minh • 1-1',
+        slots: ['07:00', '17:30', '19:00'],
+        pickedIndex: 1,
+        confirmText: 'Xác nhận lịch 17:30 →',
+        requestLabel: 'Website Fitness — Đặt lịch PT',
       },
     },
     {
-      searchText: 'Giao hàng: Nhanh tới tay, rõ từng km',
-      badge: 'Mẫu Giao hàng',
+      searchText: 'Giao hàng: Tra mã vận đơn & đặt ship tức thì',
       pubText: 'Đã xuất bản',
       left: {
-        avatar: '🛵',
-        brand: 'Swift Food',
-        sub: 'giao đồ ăn siêu tốc',
-        badge: 'SIÊU TỐC',
-        titleTop: 'GIAO ĐỒ',
-        titleSub: 'ĂN NHANH',
-        desc: 'Giữ nhiệt chuẩn vị, giao tận tay trong 20–30 phút',
-        image: 'assets/demo-healthy.jpg',
-        pill: '20 PHÚT ⚡',
-        c1Val: '2H',
+        avatar: '📦',
+        brand: 'VECTRA Express',
+        sub: 'giao nhanh nội thành',
+        badge: 'GIAO 2H',
+        titleTop: 'SHIP NHANH',
+        titleSub: 'ĐÚNG HẸN',
+        desc: 'Tạo đơn nhanh, báo giá minh bạch, theo dõi lộ trình rõ ràng',
+        image: 'assets/delibox.jpg',
+        pill: '24/7 EXPRESS',
+        c1Val: '2h',
         c1Lab: 'nội thành',
         c2Val: '15K',
         c2Lab: 'từ',
-        requestLabel: 'Website Giao hàng — Giao đồ ăn nhanh',
+        requestLabel: 'Website Giao hàng — Bảng giá',
       },
       center: {
-        topName: 'SWIFT EXPRESS',
-        image: 'assets/delibox.jpg',
-        title: 'Delivery Dispatch',
-        cta: 'Đặt giao hàng ngay • 24/7',
-        s1Val: '210K',
-        s1Lab: 'đơn/tháng',
-        s2Val: '99.4%',
-        s2Lab: 'đúng hẹn',
-        s3Val: '0.7s',
+        topName: 'VECTRA SHIP',
+        image: 'assets/demo-delivery.jpg',
+        title: 'Giao Hàng Nhanh & Minh Bạch',
+        cta: 'Tạo đơn giao ngay',
+        s1Val: '99.2%',
+        s1Lab: 'đúng hẹn',
+        s2Val: '24/7',
+        s2Lab: 'hỗ trợ',
+        s3Val: '< 1s',
         s3Lab: 'tải trang',
-        thumbImg: 'assets/demo-delivery.jpg',
-        statBig: '24/7',
-        statLab: 'vận hành',
+        thumbImg: 'assets/delibox.jpg',
+        statBig: '4.9★',
+        statLab: 'đánh giá',
         floatCta: 'Làm Web Giao hàng ngay ↗',
         requestLabel: 'Website Giao hàng — Trang chủ',
       },
       right: {
-        topLeft: '← MENU / MÓN',
-        topRight: 'CHI TIẾT MÓN',
-        title: 'Combo Cơm Bò<br/><em>Trứng Lòng Đào</em>',
-        image: 'assets/demo-healthy.jpg',
-        circleVal: '64K',
-        circleLab: 'GIỮ NHIỆT',
-        r1Left: 'Thêm kim chi giòn',
-        r1Right: '+10.000đ',
-        r2Left: 'Giao nóng trong 20p',
-        r2Right: 'Sẵn sàng',
-        addBtn: '+ Đặt giao món ngay',
-        requestLabel: 'Website Giao hàng — Page inside món ăn',
+        topLeft: 'TRA VẬN ĐƠN',
+        topRight: 'LIVE',
+        title: 'Theo dõi đơn<br/><em>từng chặng</em>',
+        image: 'assets/demo-delivery.jpg',
+        price: '15K',
+        unit: 'từ',
+        r1: ['Mã đơn', '#VX8092'],
+        r2: ['Trạng thái', 'Đang giao'],
+        r3: ['Dự kiến', '18 phút'],
+        addBtn: '+ Tạo vận đơn mới',
+        requestLabel: 'Website Giao hàng — Tra cứu',
       },
     },
   ],
   en: [
     {
-      searchText: 'Food: Crave it, tap it, taste it',
-      badge: 'Food Template',
+      searchText: 'Food: Tap to crave, open to order',
       pubText: 'Published',
       left: {
         avatar: '🍜',
-        brand: 'VECTRA Bistro',
+        brand: 'VECTRA Kitchen',
         sub: 'fresh daily menu',
-        badge: 'FRESH',
-        titleTop: 'FOOD',
-        titleSub: 'PRODUCTS',
-        desc: 'Hot dishes, rich toppings, instant online ordering',
+        badge: 'NEW DISH',
+        titleTop: 'HOT FOOD',
+        titleSub: 'MENU',
+        desc: 'Fresh dishes, generous toppings, instant delivery order',
         image: 'assets/demo-healthy.jpg',
-        pill: 'HOT DISH 🔥',
+        pill: 'TOP PICK 🔥',
         c1Val: '28+',
         c1Lab: 'dishes',
         c2Val: '$2',
         c2Lab: 'from',
-        requestLabel: 'Food Website — Dishes',
+        requestLabel: 'Food Website — Menu',
       },
       center: {
-        topName: 'VECTRA BISTRO',
+        topName: 'VECTRA KITCHEN',
         image: 'assets/demo-healthy.jpg',
-        title: 'Fresh Kitchen Hub',
-        cta: 'Order hot dishes • 24/7',
+        title: 'Fresh Meals Every Day',
+        cta: 'Order hot food now • 24/7',
         s1Val: '28+',
         s1Lab: 'dishes',
         s2Val: '1.2K+',
@@ -593,700 +348,721 @@ const showcaseSites = {
         s3Lab: 'delivery',
         thumbImg: 'assets/demo-healthy.jpg',
         statBig: '4.9★',
-        statLab: 'loved',
+        statLab: 'rating',
         floatCta: 'Build Food Site ↗',
         requestLabel: 'Food Website — Home',
       },
       right: {
-        topLeft: '← MENU / DISH',
+        topLeft: '← MENU',
         topRight: 'DISH DETAIL',
-        title: 'Creamy Mushroom<br/><em>Pasta Bowl</em>',
+        title: 'Creamy Pasta<br/><em>Fresh Mushroom</em>',
         image: 'assets/demo-healthy.jpg',
-        circleVal: '$3.5',
-        circleLab: 'LARGE',
-        r1Left: 'Baked parmesan crust',
-        r1Right: '+$0.55',
-        r2Left: 'Peach lemongrass tea',
-        r2Right: '+$0.75',
-        addBtn: '+ Add dish to bag',
-        requestLabel: 'Food Website — Dish Detail Inside Page',
+        price: '$3',
+        unit: 'serving',
+        r1: ['Extras', '+Cheese, sausage'],
+        r2: ['Delivery', '20–30 mins'],
+        r3: ['Combo', '15% off 3+'],
+        addBtn: '+ Add to order now',
+        requestLabel: 'Food Website — Order',
       },
     },
     {
-      searchText: 'Fitness: Sharp form, steady rhythm',
-      badge: 'Fitness Template',
+      searchText: 'Fitness: Book PT sessions & classes in one tap',
       pubText: 'Published',
-      isFitness: true,
       left: {
         kicker: 'WORKOUT LOG',
-        session: 'DAY #18',
-        titleTop: 'TRAINING',
-        titleSub: 'RHYTHM',
+        session: 'Session #14',
+        headingTop: 'Training plan',
+        headingSub: 'clear every session',
         image: 'assets/gym-left.jpg',
-        badge: 'SOLID FORM 💪',
-        rows: [
-          { label: 'Squat & Deadlift', val: '4 sets' },
-          { label: 'Avg Heart Rate', val: '138 bpm' },
-          { label: 'Schedule Hit', val: '94%' },
-        ],
-        requestLabel: 'Fitness Website — Workout Log Subpage',
+        badge: 'Safe form • Guided',
+        r1: ['Warm-up', '10 mins'],
+        r2: ['Main set', '45 mins'],
+        r3: ['Cool-down', '10 mins'],
+        requestLabel: 'Fitness Website — Log',
       },
       center: {
-        topName: 'APEX FITNESS',
+        topName: 'VECTRA FIT',
         image: 'assets/demo-gym.jpg',
-        title: 'Apex Fitness Studio',
-        cta: 'Workout plans • From $49',
-        s1Val: '12',
-        s1Lab: 'weeks',
-        s2Val: '36',
-        s2Lab: 'sessions',
-        s3Val: '4.9★',
-        s3Lab: 'members',
-        thumbImg: 'assets/demo-gym.jpg',
-        statBig: '30',
-        statLab: 'days',
+        title: 'Sustainable Training With 1-1 Coaches',
+        cta: 'Book a free trial session',
+        s1Val: '45m',
+        s1Lab: 'per session',
+        s2Val: '12+',
+        s2Lab: 'coaches',
+        s3Val: '100%',
+        s3Lab: 'tracked',
+        thumbImg: 'assets/gym-left.jpg',
+        statBig: '96%',
+        statLab: 'retention',
         floatCta: 'Build Fitness Site ↗',
         requestLabel: 'Fitness Website — Home',
       },
       right: {
-        topLeft: 'BOOKING',
-        topRight: 'THU',
-        title: 'Book<br/><em>Session</em>',
+        topLeft: 'BOOK PT',
+        topRight: 'TODAY',
+        title: 'Lock your slot<br/><em>on schedule</em>',
         image: 'assets/gym-right.jpg',
-        coachTag: 'Coach Minh',
-        slots: [
-          { time: '06:30', active: false },
-          { time: '17:30', active: true },
-          { time: '19:00', active: false },
-        ],
-        confirmBtn: 'Lock 17:30 slot →',
-        requestLabel: 'Fitness Website — Session Booking Subpage',
+        coach: 'Coach Minh • 1-1',
+        slots: ['07:00', '17:30', '19:00'],
+        pickedIndex: 1,
+        confirmText: 'Confirm 17:30 slot →',
+        requestLabel: 'Fitness Website — Booking',
       },
     },
     {
-      searchText: 'Delivery: Fast to door, clear every mile',
-      badge: 'Delivery Template',
+      searchText: 'Delivery: Track parcels & book courier fast',
       pubText: 'Published',
       left: {
-        avatar: '🛵',
-        brand: 'Swift Food',
-        sub: 'express meal delivery',
-        badge: 'EXPRESS',
-        titleTop: 'FOOD',
-        titleSub: 'DELIVERY',
-        desc: 'Thermal-sealed food delivered in 20–30 minutes',
-        image: 'assets/demo-healthy.jpg',
-        pill: '20 MIN ⚡',
-        c1Val: '2H',
-        c1Lab: 'local',
-        c2Val: '$1.5',
+        avatar: '📦',
+        brand: 'VECTRA Express',
+        sub: 'citywide courier',
+        badge: '2H EXPRESS',
+        titleTop: 'FAST SHIP',
+        titleSub: 'ON TIME',
+        desc: 'Quick dispatch, clear rates, live route status',
+        image: 'assets/delibox.jpg',
+        pill: '24/7 EXPRESS',
+        c1Val: '2h',
+        c1Lab: 'citywide',
+        c2Val: '$1',
         c2Lab: 'from',
-        requestLabel: 'Delivery Website — Food Delivery',
+        requestLabel: 'Delivery Website — Rates',
       },
       center: {
-        topName: 'SWIFT EXPRESS',
-        image: 'assets/delibox.jpg',
-        title: 'Swift Dispatch Hub',
-        cta: 'Book delivery now • 24/7',
-        s1Val: '210K',
-        s1Lab: 'orders/mo',
-        s2Val: '99.4%',
-        s2Lab: 'on-time',
-        s3Val: '0.7s',
-        s3Lab: 'load',
-        thumbImg: 'assets/demo-delivery.jpg',
-        statBig: '24/7',
-        statLab: 'active',
+        topName: 'VECTRA SHIP',
+        image: 'assets/demo-delivery.jpg',
+        title: 'Fast & Transparent Delivery',
+        cta: 'Create shipment now',
+        s1Val: '99.2%',
+        s1Lab: 'on time',
+        s2Val: '24/7',
+        s2Lab: 'support',
+        s3Val: '< 1s',
+        s3Lab: 'load time',
+        thumbImg: 'assets/delibox.jpg',
+        statBig: '4.9★',
+        statLab: 'rating',
         floatCta: 'Build Delivery Site ↗',
         requestLabel: 'Delivery Website — Home',
       },
       right: {
-        topLeft: '← MENU / DISH',
-        topRight: 'DISH DETAIL',
-        title: 'Beef Rice Bowl &amp;<br/><em>Soft Egg</em>',
-        image: 'assets/demo-healthy.jpg',
-        circleVal: '$3.2',
-        circleLab: 'THERMAL',
-        r1Left: 'Crispy kimchi side',
-        r1Right: '+$0.40',
-        r2Left: '20m hot drop-off',
-        r2Right: 'Ready',
-        addBtn: '+ Order hot dish',
-        requestLabel: 'Delivery Website — Dish Inside Page',
+        topLeft: 'TRACK ORDER',
+        topRight: 'LIVE',
+        title: 'Track shipment<br/><em>step by step</em>',
+        image: 'assets/demo-delivery.jpg',
+        price: '$1',
+        unit: 'from',
+        r1: ['Tracking', '#VX8092'],
+        r2: ['Status', 'Out for delivery'],
+        r3: ['ETA', '18 mins'],
+        addBtn: '+ New shipment',
+        requestLabel: 'Delivery Website — Tracking',
       },
     },
   ],
 };
 
-let activeSiteIdx = 0;
-let typeTimer = null;
-let cycleTimer = null;
-let charCursor = 0;
-
-function triggerFanUnfold(stage) {
-  stage.classList.remove('is-fan-unfold');
-  window.requestAnimationFrame(() => {
-    stage.classList.add('is-fan-unfold');
-  });
-}
-
-function renderHeroFanCards() {
-  const stage = document.getElementById('ai-fan-stage');
-  if (!stage) return;
-  const list = showcaseSites[currentLang] || showcaseSites.vi;
-  const site = list[activeSiteIdx] || list[0];
-
-  if (site.isFitness) {
-    stage.innerHTML = `
-      <div class="ai-fan-card is-left fit-log-card" data-req-label="${site.left.requestLabel}">
-        <div class="fit-log-top">
-          <span class="fit-log-kicker">${site.left.kicker}</span>
-          <span class="fit-log-session">${site.left.session}</span>
-        </div>
-        <div class="fit-log-heading">${site.left.titleTop}<span>${site.left.titleSub}</span></div>
-        <div class="fit-log-media">
-          <img src="${site.left.image}" alt="${site.left.titleTop} ${site.left.titleSub}" loading="eager" decoding="async" onerror="this.src='assets/demo-gym.jpg'" />
-          <span class="fit-log-badge">${site.left.badge}</span>
-        </div>
-        <div class="fit-log-rows">
-          ${site.left.rows.map((r) => `<div class="fit-log-row"><span>${r.label}</span><strong>${r.val}</strong></div>`).join('')}
-        </div>
-      </div>
-
-      <div class="ai-fan-card is-center fit-center-card" data-req-label="${site.center.requestLabel}">
-        <span class="ai-pub-badge"><i>✓</i> ${site.pubText}</span>
-        <div class="ai-gym-hero">
-          <div class="ai-gym-topbar">
-            <span class="ai-gym-name">${site.center.topName}</span>
-            <span class="ai-gym-menu">☰</span>
-          </div>
-          <img src="${site.center.image}" alt="${site.center.title}" loading="eager" decoding="async" />
-        </div>
-        <div class="ai-gym-body">
-          <div class="ai-gym-title">${site.center.title}</div>
-          <span class="ai-gym-cta">${site.center.cta}</span>
-          <div class="ai-gym-stats">
-            <div><strong>${site.center.s1Val}</strong><span>${site.center.s1Lab}</span></div>
-            <div><strong>${site.center.s2Val}</strong><span>${site.center.s2Lab}</span></div>
-            <div><strong>${site.center.s3Val}</strong><span>${site.center.s3Lab}</span></div>
-          </div>
-          <div class="ai-gym-thumbs">
-            <div class="ai-gym-thumb-box"><img src="${site.center.thumbImg}" alt="" loading="eager" decoding="async" /></div>
-            <div class="ai-gym-thumb-box"><strong>${site.center.statBig}</strong><span>${site.center.statLab}</span></div>
-          </div>
-        </div>
-        <span class="ai-float-cta">${site.center.floatCta}</span>
-      </div>
-
-      <div class="ai-fan-card is-right fit-book-card" data-req-label="${site.right.requestLabel}">
-        <div class="fit-book-header">
-          <span>${site.right.topLeft}</span>
-          <span>${site.right.topRight}</span>
-        </div>
-        <div class="fit-book-title">${site.right.title}</div>
-        <div class="fit-book-photo">
-          <img src="${site.right.image}" alt="" loading="eager" decoding="async" onerror="this.src='assets/demo-gym.jpg'" />
-          <span class="fit-book-coach">${site.right.coachTag}</span>
-        </div>
-        <div class="fit-book-slots">
-          ${site.right.slots.map((s) => `<div class="fit-slot ${s.active ? 'is-picked' : ''}">${s.time}</div>`).join('')}
-        </div>
-        <div class="fit-book-confirm">${site.right.confirmBtn}</div>
-      </div>
-    `;
-  } else {
-    stage.innerHTML = `
-      <div class="ai-fan-card is-left" data-req-label="${site.left.requestLabel}">
-        <div class="ai-hl-head">
-          <div class="ai-hl-brand-wrap">
-            <span class="ai-hl-avatar">${site.left.avatar}</span>
-            <div class="ai-hl-brand">${site.left.brand}<span>${site.left.sub}</span></div>
-          </div>
-          <span class="ai-hl-tag-pill">${site.left.badge}</span>
-        </div>
-        <div class="ai-hl-title">${site.left.titleTop}<span>${site.left.titleSub}</span></div>
-        <div class="ai-hl-sub">${site.left.desc}</div>
-        <div class="ai-hl-photo">
-          <img src="${site.left.image}" alt="${site.left.titleTop} ${site.left.titleSub}" loading="eager" decoding="async" />
-          <span class="ai-hl-pill-time">${site.left.pill}</span>
-        </div>
-        <div class="ai-hl-chips">
-          <div class="ai-hl-chip">${site.left.c1Val}<span>${site.left.c1Lab}</span></div>
-          <div class="ai-hl-chip">${site.left.c2Val}<span>${site.left.c2Lab}</span></div>
-        </div>
-      </div>
-
-      <div class="ai-fan-card is-center" data-req-label="${site.center.requestLabel}">
-        <span class="ai-pub-badge"><i>✓</i> ${site.pubText}</span>
-        <div class="ai-gym-hero">
-          <div class="ai-gym-topbar">
-            <span class="ai-gym-name">${site.center.topName}</span>
-            <span class="ai-gym-menu">☰</span>
-          </div>
-          <img src="${site.center.image}" alt="${site.center.title}" loading="eager" decoding="async" />
-        </div>
-        <div class="ai-gym-body">
-          <div class="ai-gym-title">${site.center.title}</div>
-          <span class="ai-gym-cta">${site.center.cta}</span>
-          <div class="ai-gym-stats">
-            <div><strong>${site.center.s1Val}</strong><span>${site.center.s1Lab}</span></div>
-            <div><strong>${site.center.s2Val}</strong><span>${site.center.s2Lab}</span></div>
-            <div><strong>${site.center.s3Val}</strong><span>${site.center.s3Lab}</span></div>
-          </div>
-          <div class="ai-gym-thumbs">
-            <div class="ai-gym-thumb-box"><img src="${site.center.thumbImg}" alt="" loading="eager" decoding="async" /></div>
-            <div class="ai-gym-thumb-box"><strong>${site.center.statBig}</strong><span>${site.center.statLab}</span></div>
-          </div>
-        </div>
-        <span class="ai-float-cta">${site.center.floatCta}</span>
-      </div>
-
-      <div class="ai-fan-card is-right" data-req-label="${site.right.requestLabel}">
-        <div class="ai-dl-top">
-          <span>${site.right.topLeft}</span>
-          <span>${site.right.topRight}</span>
-        </div>
-        <div class="ai-dl-title">${site.right.title}</div>
-        <div class="ai-dl-photo">
-          <img src="${site.right.image}" alt="" loading="eager" decoding="async" />
-          <div class="ai-dl-price-circle">${site.right.circleVal}<span>${site.right.circleLab}</span></div>
-        </div>
-        <div class="ai-dl-rows">
-          <div><span>${site.right.r1Left}</span><b>${site.right.r1Right}</b></div>
-          <div><span>${site.right.r2Left}</span><b>${site.right.r2Right}</b></div>
-        </div>
-        <div class="ai-dl-add-btn">${site.right.addBtn}</div>
-      </div>
-    `;
-  }
-
-  triggerFanUnfold(stage);
-
-  stage.querySelectorAll('.ai-fan-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      openPkgModal(card.dataset.reqLabel || site.badge);
-    });
-  });
-}
-
-function startTypingForCurrentSite() {
-  clearTimeout(typeTimer);
-  const typedEl = document.getElementById('hero-search-typed');
-  const list = showcaseSites[currentLang] || showcaseSites.vi;
-  const site = list[activeSiteIdx] || list[0];
-  if (!typedEl) return;
-
-  const fullText = site.searchText;
-  charCursor = 0;
-  typedEl.textContent = '';
-
-  function step() {
-    if (charCursor <= fullText.length) {
-      typedEl.textContent = fullText.slice(0, charCursor);
-      charCursor += 1;
-      typeTimer = setTimeout(step, 34);
-    }
-  }
-  step();
-}
-
-function selectShowcaseSite(idx, restartAutoCycle) {
-  const list = showcaseSites[currentLang] || showcaseSites.vi;
-  activeSiteIdx = ((idx % list.length) + list.length) % list.length;
-
-  document.querySelectorAll('.hero-site-switcher .site-pill').forEach((pill, i) => {
-    pill.classList.toggle('active', i === activeSiteIdx);
-  });
-
-  renderHeroFanCards();
-  startTypingForCurrentSite();
-
-  if (restartAutoCycle) {
-    clearInterval(cycleTimer);
-    cycleTimer = setInterval(() => {
-      if (!document.hidden) {
-        selectShowcaseSite(activeSiteIdx + 1, false);
-      }
-    }, 6800);
-  }
-}
-
-document.querySelectorAll('.hero-site-switcher .site-pill').forEach((pill) => {
-  pill.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const idx = parseInt(pill.dataset.siteIdx, 10) || 0;
-    selectShowcaseSite(idx, true);
-  });
-});
-
-const heroSearchTrigger = document.getElementById('hero-search-trigger');
-if (heroSearchTrigger) {
-  heroSearchTrigger.addEventListener('click', () => {
-    const list = showcaseSites[currentLang] || showcaseSites.vi;
-    const site = list[activeSiteIdx] || list[0];
-    openPkgModal(site.badge);
-  });
-  heroSearchTrigger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const list = showcaseSites[currentLang] || showcaseSites.vi;
-      const site = list[activeSiteIdx] || list[0];
-      openPkgModal(site.badge);
-    }
-  });
-}
-
-// 4. One-Link Pain & Solution — Neon Signboard Left-to-Right Marquee
-const oneLinkData = {
+const neonSignboardData = {
   vi: [
-    {
-      theme: 'is-orange',
-      code: '01 / GIAO DIỆN',
-      stat: '+240% ĐƠN',
-      neon: 'UI ĐỘC BẢN',
-      caption: 'Giao diện độc quyền thương hiệu',
-      prob: 'Web giống đối thủ, khách lướt qua.',
-      sol: 'Thiết kế riêng, tạo niềm tin ngay.',
-    },
-    {
-      theme: 'is-emerald',
-      code: '02 / TỐC ĐỘ',
-      stat: '0.7s',
-      neon: 'TẢI DƯỚI 1S',
-      caption: 'Tốc độ tải dưới 1 giây',
-      prob: 'Tải chậm quá 3s, khách thoát ngay.',
-      sol: 'Mở trang dưới 1s, giữ trọn khách.',
-    },
-    {
-      theme: 'is-amber',
-      code: '03 / ĐIỆN THOẠI',
-      stat: '2.4x ĐƠN',
-      neon: 'MOBILE CHUẨN',
-      caption: 'Chuẩn trải nghiệm điện thoại',
-      prob: 'Chữ nhỏ khó bấm trên điện thoại.',
-      sol: 'Vừa khung tay, chốt đơn 1 chạm.',
-    },
-    {
-      theme: 'is-sky',
-      code: '04 / GOOGLE',
-      stat: 'TOP 3',
-      neon: 'TOP 1 GOOGLE',
-      caption: 'Lên Top Google bền vững',
-      prob: 'Tắt quảng cáo là hết khách hỏi.',
-      sol: 'Lên Top tự nhiên, khách tìm đều.',
-    },
+    { theme: 'orange', sign: 'TỐC ĐỘ < 1 GIÂY', stat: '0.7s TẢI', badge: 'HIỆU NĂNG', caption: 'Mở trang mượt • Giữ chân khách', prob: 'Web chậm khiến khách tắt trang sớm', sol: 'Tối ưu nhẹ, mở nhanh dưới 1 giây' },
+    { theme: 'emerald', sign: 'CHUẨN DI ĐỘNG', stat: 'MOBILE 100%', badge: 'GIAO DIỆN', caption: 'Hiển thị đẹp trên mọi màn hình', prob: 'Vỡ khung khi mở từ Zalo/Facebook', sol: 'Canh chỉnh chuẩn cả điện thoại & PC' },
+    { theme: 'amber', sign: 'CHỐT ĐƠN ZALO', stat: '1 CHẠM', badge: 'CHUYỂN ĐỔI', caption: 'Nút gọi, Zalo & form nhận khách rõ', prob: 'Khách tìm số liên hệ & nút mua khó', sol: 'Đặt CTA rõ ràng, nhắn Zalo tức thì' },
+    { theme: 'sky', sign: 'CHUẨN SEO GOOGLE', stat: 'TOP INDEX', badge: 'TÌM KIẾM', caption: 'Cấu trúc rõ ràng dễ lên Google', prob: 'Web khó được Google đọc & lập chỉ mục', sol: 'Thẻ tiêu đề, cấu trúc & tốc độ chuẩn' },
+    { theme: 'orange', sign: 'FREE HOST + DOMAIN', stat: '1 NĂM MIỄN PHÍ', badge: 'QUÀ TẶNG', caption: 'Tặng Free Host & 1 năm tên miền', prob: 'Tốn thêm chi phí khởi tạo lúc đầu', sol: 'Tặng Free Host & miễn phí 1 năm tên miền' },
   ],
   en: [
-    {
-      theme: 'is-orange',
-      code: '01 / INTERFACE',
-      stat: '+240% LEADS',
-      neon: 'BESPOKE UI',
-      caption: 'Bespoke Brand Interface',
-      prob: 'Looks like rivals, visitors leave.',
-      sol: 'Custom design, instant trust.',
-    },
-    {
-      theme: 'is-emerald',
-      code: '02 / SPEED',
-      stat: '0.7s',
-      neon: 'SUB-1S LOAD',
-      caption: 'Sub-1s Page Speed',
-      prob: 'Over 3s load time kills sales.',
-      sol: 'Opens under 1s, keeps buyers.',
-    },
-    {
-      theme: 'is-amber',
-      code: '03 / MOBILE',
-      stat: '2.4x SALES',
-      neon: 'MOBILE FIRST',
-      caption: 'Thumb-Friendly Mobile',
-      prob: 'Tiny text & hard taps on mobile.',
-      sol: 'Fits one hand, one-tap order.',
-    },
-    {
-      theme: 'is-sky',
-      code: '04 / GOOGLE',
-      stat: 'TOP 3',
-      neon: 'GOOGLE TOP',
-      caption: 'Organic Google Top',
-      prob: 'Stop ads and inquiries vanish.',
-      sol: 'Organic Top rank, steady leads.',
-    },
+    { theme: 'orange', sign: 'UNDER 1S LOAD', stat: '0.7s SPEED', badge: 'PERFORMANCE', caption: 'Instant load • Lower bounce rate', prob: 'Slow pages make visitors leave early', sol: 'Lightweight build under 1 second' },
+    { theme: 'emerald', sign: 'MOBILE FIRST', stat: '100% FIT', badge: 'LAYOUT', caption: 'Crisp layout on every screen', prob: 'Broken layout from Zalo or social links', sol: 'Responsive across mobile & desktop' },
+    { theme: 'amber', sign: 'INSTANT ZALO CTA', stat: '1 TAP', badge: 'CONVERSION', caption: 'Clear call, Zalo & inquiry actions', prob: 'Hard to find contact & order buttons', sol: 'Clear CTAs with instant Zalo chat' },
+    { theme: 'sky', sign: 'SEO READY', stat: 'CLEAN INDEX', badge: 'SEARCH', caption: 'Structured for Google indexing', prob: 'Poor structure slows search visibility', sol: 'Clean headings & fast performance' },
+    { theme: 'orange', sign: 'FREE HOST + DOMAIN', stat: '1 YEAR FREE', badge: 'BONUS', caption: 'Free Host & 1-Year Free Domain', prob: 'Extra upfront setup costs at launch', sol: 'Free Host & 1-year free domain included' },
   ],
 };
 
-let isOlPaused = false;
-
-function syncOlPauseUI() {
-  const viewport = document.getElementById('ol-marquee-viewport');
-  const statusEl = document.getElementById('ol-stream-label');
-  const btnEl = document.getElementById('ol-pause-btn');
-  if (viewport) viewport.classList.toggle('is-paused', isOlPaused);
-  if (statusEl) statusEl.textContent = isOlPaused ? t('ol_stream_paused') : t('ol_stream_run');
-  if (btnEl) btnEl.textContent = isOlPaused ? t('ol_resume') : t('ol_pause');
-}
-
-function renderOneLink() {
-  const list = oneLinkData[currentLang] || oneLinkData.vi;
-  const primaryEl = document.getElementById('ol-group-primary');
-  const cloneEl = document.getElementById('ol-group-clone');
-  if (!primaryEl || !cloneEl) return;
-
-  const probLabel = currentLang === 'en' ? 'Reality' : 'Thực trạng';
-  const solLabel = currentLang === 'en' ? 'Solution' : 'Giải pháp';
-
-  const cardsHtml = list.map((item) => `
-    <article class="ol-neon-card ${item.theme}">
-      <div class="ol-neon-screen">
-        <div class="ol-neon-meta">
-          <span>${item.code}</span>
-          <span class="ol-neon-stat">${item.stat}</span>
-        </div>
-        <div class="ol-neon-center">
-          <div class="ol-neon-box">${item.neon}</div>
-        </div>
-        <div class="ol-neon-caption">${item.caption}</div>
-      </div>
-      <div class="ol-rows-wrap">
-        <div class="ol-row-item is-prob">
-          <span class="ol-row-tag">${probLabel}</span>
-          <p class="ol-row-text">${item.prob}</p>
-        </div>
-        <div class="ol-row-item is-sol">
-          <span class="ol-row-tag">${solLabel}</span>
-          <p class="ol-row-text">${item.sol}</p>
-        </div>
-      </div>
-    </article>
-  `).join('');
-
-  primaryEl.innerHTML = cardsHtml;
-  cloneEl.innerHTML = cardsHtml;
-  syncOlPauseUI();
-}
-
-const olPauseBtn = document.getElementById('ol-pause-btn');
-if (olPauseBtn) {
-  olPauseBtn.addEventListener('click', () => {
-    isOlPaused = !isOlPaused;
-    syncOlPauseUI();
-  });
-}
-
-const olViewport = document.getElementById('ol-marquee-viewport');
-if (olViewport) {
-  olViewport.addEventListener('touchstart', () => {
-    if (!isOlPaused) olViewport.classList.add('is-paused');
-  }, { passive: true });
-  olViewport.addEventListener('touchend', () => {
-    if (!isOlPaused) olViewport.classList.remove('is-paused');
-  }, { passive: true });
-}
-
-// 5. Language Switcher Controller
-function applyLanguage(lang, showNotice) {
-  currentLang = lang === 'en' ? 'en' : 'vi';
-  localStorage.setItem('vectra_lang', currentLang);
-  document.documentElement.lang = currentLang;
-  document.title = t('page_title');
-
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    const isActive = btn.dataset.lang === currentLang;
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-  });
-
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (i18n[currentLang][key] !== undefined) {
-      el.textContent = i18n[currentLang][key];
-    }
-  });
-
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-html');
-    if (i18n[currentLang][key] !== undefined) {
-      el.innerHTML = i18n[currentLang][key];
-    }
-  });
-
-  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (i18n[currentLang][key] !== undefined) {
-      el.setAttribute('placeholder', i18n[currentLang][key]);
-    }
-  });
-
-  renderOneLink();
-  selectShowcaseSite(activeSiteIdx, true);
-
-  if (showNotice) {
-    showToast(t('toast_lang'));
-  }
-}
-
-document.querySelectorAll('.lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.lang !== currentLang) {
-      applyLanguage(btn.dataset.lang, true);
-    }
-  });
-});
-
-// 6. Call Action Modal, Compact Quote Form & Copy Helper
-const pkgModal = document.getElementById('pkg-modal');
-const pkgModalBadge = document.getElementById('pkg-modal-badge');
-const pkgModalClose = document.getElementById('pkg-modal-close');
-const pkgQuickForm = document.getElementById('pkg-quick-form');
-const pkgFormMsg = document.getElementById('pkg-form-msg');
-let activeModalPkg = 'Website 500K (500.000VNĐ)';
-
-function syncBodyScrollLock() {
-  const modalOpen = pkgModal && pkgModal.classList.contains('open');
-  document.body.style.overflow = modalOpen ? 'hidden' : '';
-}
-
-function openPkgModal(pkgName) {
-  activeModalPkg = pkgName || 'Website 500K (500.000VNĐ)';
-  if (pkgModalBadge) pkgModalBadge.textContent = activeModalPkg;
-  if (pkgFormMsg) {
-    pkgFormMsg.className = 'form-msg';
-    pkgFormMsg.textContent = '';
-  }
-  const reqInput = document.getElementById('pkg-req');
-  if (reqInput && !reqInput.value.trim()) {
-    reqInput.placeholder = `${t('modal_req_ph')} (${activeModalPkg})`;
-  }
-  if (pkgModal) {
-    pkgModal.classList.add('open');
-    syncBodyScrollLock();
-    const phoneInput = document.getElementById('pkg-phone');
-    if (phoneInput) setTimeout(() => phoneInput.focus(), 60);
-  }
-}
-
-function closePkgModal() {
-  if (!pkgModal) return;
-  pkgModal.classList.remove('open');
-  syncBodyScrollLock();
-}
-
-document.querySelectorAll('.select-pkg').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const pkgVal = btn.dataset.pkg || 'Website 500K (500.000VNĐ)';
-    openPkgModal(pkgVal);
-  });
-});
-
-if (pkgModalClose) pkgModalClose.addEventListener('click', closePkgModal);
-if (pkgModal) {
-  pkgModal.addEventListener('click', (e) => {
-    if (e.target === pkgModal) closePkgModal();
-  });
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && pkgModal && pkgModal.classList.contains('open')) {
-    closePkgModal();
-  }
-});
-
-if (pkgQuickForm) {
-  pkgQuickForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const phone = document.getElementById('pkg-phone').value.trim();
-    const req = document.getElementById('pkg-req').value.trim();
-
-    if (!phone || !req) {
-      pkgFormMsg.className = 'form-msg error';
-      pkgFormMsg.textContent = t('modal_err');
-      return;
-    }
-
-    pkgFormMsg.className = 'form-msg success';
-    pkgFormMsg.textContent = t('modal_ok')(activeModalPkg, phone, req);
-    pkgQuickForm.reset();
-  });
-}
-
-const form = document.getElementById('lead-form');
-const formMsg = document.getElementById('form-msg');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const phone = document.getElementById('phone').value.trim();
-    const note = document.getElementById('note').value.trim();
-
-    if (!phone) {
-      formMsg.className = 'form-msg error';
-      formMsg.textContent = t('form_error');
-      return;
-    }
-
-    formMsg.className = 'form-msg success';
-    formMsg.textContent = t('form_success')(phone, note);
-    form.reset();
-  });
-}
-
-function showToast(text) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.textContent = text;
-  toast.classList.add('show');
-  clearTimeout(window._toastId);
-  window._toastId = setTimeout(() => toast.classList.remove('show'), 2400);
-}
-
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const val = btn.dataset.copy;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(() => showToast(t('toast_copied') + val)).catch(() => fallbackCopy(val));
-    } else {
-      fallbackCopy(val);
-    }
-  });
-});
-
-function fallbackCopy(val) {
-  const ta = document.createElement('textarea');
-  ta.value = val;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand('copy');
-    showToast(t('toast_copied') + val);
-  } catch (err) {}
-  document.body.removeChild(ta);
-}
-
-// 7. Scroll Reveal & 3D Headline Scroll Activation
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-const title3dEl = document.querySelector('.title-3d-extrude');
-if (title3dEl) {
-  const headline3dObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-3d-active');
-        headline3dObserver.unobserve(entry.target);
-      }
+function revealPageSmoothly() {
+  lockTopPositionBeforeReveal();
+  window.requestAnimationFrame(() => {
+    lockTopPositionBeforeReveal();
+    window.requestAnimationFrame(() => {
+      document.documentElement.classList.remove('is-page-loading');
     });
-  }, { threshold: 0.2 });
-  headline3dObserver.observe(title3dEl);
+  });
 }
 
-// Initialize
-applyLanguage(currentLang, false);
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    lockTopPositionBeforeReveal();
+
+    const progressBar = document.getElementById('scroll-progress');
+    const siteHeader = document.querySelector('.site-header');
+    const navLinks = document.querySelectorAll('.nav-desktop .nav-link, .mobile-menu .nav-link');
+    const sections = document.querySelectorAll('main section[id], footer[id]');
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    // Modal
+    const pkgModal = document.getElementById('pkg-modal');
+    const pkgModalClose = document.getElementById('pkg-modal-close');
+    const pkgModalBadge = document.getElementById('pkg-modal-badge');
+    const pkgPhoneInput = document.getElementById('pkg-phone');
+    const pkgReqInput = document.getElementById('pkg-req');
+    const pkgForm = document.getElementById('pkg-quick-form');
+    const pkgFormMsg = document.getElementById('pkg-form-msg');
+    let currentSelectedPkg = 'Website 500K (Free Host + 1 Năm Tên Miền)';
+    let lastFocusedElement = null;
+
+    function openPkgModal(pkgName, prefillReq = '') {
+      lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      currentSelectedPkg = pkgName || 'Website 500K (Free Host + 1 Năm Tên Miền)';
+      if (pkgModalBadge) pkgModalBadge.textContent = currentSelectedPkg;
+      if (pkgReqInput && prefillReq) pkgReqInput.value = prefillReq;
+      if (pkgFormMsg) {
+        pkgFormMsg.textContent = '';
+        pkgFormMsg.className = 'form-msg';
+      }
+      if (pkgModal) {
+        pkgModal.classList.add('open');
+        setTimeout(() => {
+          if (pkgPhoneInput) pkgPhoneInput.focus();
+        }, 50);
+      }
+    }
+
+    function closePkgModal() {
+      if (pkgModal) pkgModal.classList.remove('open');
+      if (lastFocusedElement && document.contains(lastFocusedElement)) {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
+
+    document.querySelectorAll('.select-pkg').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPkgModal(btn.dataset.pkg || 'Website 500K (Free Host + 1 Năm Tên Miền)');
+      });
+    });
+
+    if (pkgModalClose) pkgModalClose.addEventListener('click', closePkgModal);
+    if (pkgModal) {
+      pkgModal.addEventListener('click', (e) => {
+        if (e.target === pkgModal) closePkgModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pkgModal && pkgModal.classList.contains('open')) closePkgModal();
+    });
+
+    if (pkgForm && pkgFormMsg) {
+      pkgForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = pkgPhoneInput ? pkgPhoneInput.value.trim() : '';
+        const req = pkgReqInput ? pkgReqInput.value.trim() : '';
+        if (!phone || !req) {
+          pkgFormMsg.textContent = t('modal_err');
+          pkgFormMsg.className = 'form-msg error';
+          return;
+        }
+        pkgFormMsg.textContent = t('modal_ok')(currentSelectedPkg, phone, req);
+        pkgFormMsg.className = 'form-msg success';
+        pkgForm.reset();
+      });
+    }
+
+    const leadForm = document.getElementById('lead-form');
+    const formMsg = document.getElementById('form-msg');
+    if (leadForm && formMsg) {
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phoneEl = document.getElementById('phone');
+        const noteEl = document.getElementById('note');
+        const phone = phoneEl ? phoneEl.value.trim() : '';
+        const note = noteEl ? noteEl.value.trim() : '';
+        if (!phone) {
+          formMsg.textContent = t('form_error');
+          formMsg.className = 'form-msg error';
+          return;
+        }
+        formMsg.textContent = t('form_success')(phone, note);
+        formMsg.className = 'form-msg success';
+        leadForm.reset();
+      });
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.copy || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        showToast(t('toast_copied') + val);
+      });
+    });
+
+    // MacBook Frosted Dock + Scroll Progress (giữ opacity: 1)
+    function setCompactHeader(compact) {
+      if (!siteHeader) return;
+      siteHeader.classList.toggle('is-compact', compact);
+      siteHeader.classList.toggle('scrolled', compact);
+    }
+
+    function updateOnScroll() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar) {
+        progressBar.style.width = (max > 0 ? Math.min(100, Math.max(0, (scrollY / max) * 100)) : 0) + '%';
+      }
+
+      const menuIsOpen = !!(mobileMenu && mobileMenu.classList.contains('open'));
+      setCompactHeader(scrollY > 70 && !menuIsOpen);
+
+      let currentId = '';
+      const offset = 120;
+      sections.forEach((sec) => {
+        if (scrollY >= sec.offsetTop - offset) {
+          currentId = sec.getAttribute('id') || '';
+        }
+      });
+      if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20) {
+        currentId = 'lien-he';
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(() => {
+            updateOnScroll();
+            scrollTicking = false;
+          });
+        }
+      },
+      { passive: true }
+    );
+    updateOnScroll();
+
+    window.addEventListener('pageshow', () => {
+      lockTopPositionBeforeReveal();
+      updateOnScroll();
+      revealPageSmoothly();
+    });
+
+    if (mobileToggle && mobileMenu) {
+      function setMobileMenu(isOpen) {
+        mobileMenu.classList.toggle('open', isOpen);
+        if (siteHeader) siteHeader.classList.toggle('menu-open', isOpen);
+        mobileToggle.textContent = isOpen ? '✕' : '☰';
+        mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) setCompactHeader(false);
+        else updateOnScroll();
+      }
+
+      mobileToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenu(!mobileMenu.classList.contains('open'));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+          setMobileMenu(false);
+        }
+      });
+    }
+
+    // Hero Showcase
+    let activeSiteIndex = 0;
+    let searchTypedTimer = null;
+    let leftRevealTimer = null;
+    let rightRevealTimer = null;
+
+    function clearFanSequenceTimers() {
+      if (searchTypedTimer) clearInterval(searchTypedTimer);
+      if (leftRevealTimer) clearTimeout(leftRevealTimer);
+      if (rightRevealTimer) clearTimeout(rightRevealTimer);
+      searchTypedTimer = null;
+      leftRevealTimer = null;
+      rightRevealTimer = null;
+    }
+
+    function buildLeftCardHtml(left) {
+      if (left.kicker) {
+        return `
+          <div class="fit-log-top">
+            <span class="fit-log-kicker">${left.kicker}</span>
+            <span class="fit-log-session">${left.session}</span>
+          </div>
+          <div class="fit-log-heading">${left.headingTop}<span>${left.headingSub}</span></div>
+          <div class="fit-log-media">
+            <img src="${left.image}" alt="${left.headingTop}" />
+            <span class="fit-log-badge">${left.badge}</span>
+          </div>
+          <div class="fit-log-rows">
+            <div class="fit-log-row"><span>${left.r1[0]}</span><strong>${left.r1[1]}</strong></div>
+            <div class="fit-log-row"><span>${left.r2[0]}</span><strong>${left.r2[1]}</strong></div>
+            <div class="fit-log-row"><span>${left.r3[0]}</span><strong>${left.r3[1]}</strong></div>
+          </div>
+        `;
+      }
+      return `
+        <div class="ai-hl-head">
+          <div class="ai-hl-brand-wrap">
+            <span class="ai-hl-avatar">${left.avatar}</span>
+            <div class="ai-hl-brand">${left.brand}<span>${left.sub}</span></div>
+          </div>
+          <span class="ai-hl-tag-pill">${left.badge}</span>
+        </div>
+        <div class="ai-hl-title">${left.titleTop}<span>${left.titleSub}</span></div>
+        <div class="ai-hl-sub">${left.desc}</div>
+        <div class="ai-hl-photo">
+          <img src="${left.image}" alt="${left.titleTop}" />
+          <span class="ai-hl-pill-time">${left.pill}</span>
+        </div>
+        <div class="ai-hl-chips">
+          <div class="ai-hl-chip">${left.c1Val}<span>${left.c1Lab}</span></div>
+          <div class="ai-hl-chip">${left.c2Val}<span>${left.c2Lab}</span></div>
+        </div>
+      `;
+    }
+
+    function buildRightCardHtml(right) {
+      if (right.slots) {
+        const slotsHtml = right.slots
+          .map((s, idx) => `<span class="fit-slot ${idx === right.pickedIndex ? 'is-picked' : ''}">${s}</span>`)
+          .join('');
+        return `
+          <div class="fit-book-header"><span>${right.topLeft}</span><span>${right.topRight}</span></div>
+          <div class="fit-book-title">${right.title}</div>
+          <div class="fit-book-photo">
+            <img src="${right.image}" alt="${right.coach}" />
+            <span class="fit-book-coach">${right.coach}</span>
+          </div>
+          <div class="fit-book-slots">${slotsHtml}</div>
+          <div class="fit-book-confirm">${right.confirmText}</div>
+        `;
+      }
+      return `
+        <div class="ai-dl-top"><span>${right.topLeft}</span><span>${right.topRight}</span></div>
+        <div class="ai-dl-title">${right.title}</div>
+        <div class="ai-dl-photo">
+          <img src="${right.image}" alt="${right.r1[1]}" />
+          <div class="ai-dl-price-circle">${right.price}<span>${right.unit}</span></div>
+        </div>
+        <div class="ai-dl-rows">
+          <div><span>${right.r1[0]}</span><strong>${right.r1[1]}</strong></div>
+          <div><span>${right.r2[0]}</span><strong>${right.r2[1]}</strong></div>
+          <div><span>${right.r3[0]}</span><strong>${right.r3[1]}</strong></div>
+        </div>
+        <div class="ai-dl-add-btn">${right.addBtn}</div>
+      `;
+    }
+
+    function runSearchTypingThenRevealCards(fullText, stage, instant = false) {
+      clearFanSequenceTimers();
+      const el = document.getElementById('hero-search-typed');
+      if (!el || !stage) return;
+
+      if (instant) {
+        el.textContent = fullText;
+        stage.classList.remove('is-typing-text');
+        stage.classList.add('is-show-left', 'is-show-right');
+        return;
+      }
+
+      stage.classList.remove('is-show-left', 'is-show-right');
+      stage.classList.add('is-typing-text');
+      el.textContent = '';
+
+      let i = 0;
+      searchTypedTimer = setInterval(() => {
+        i += 1;
+        el.textContent = fullText.slice(0, i);
+        if (i >= fullText.length) {
+          clearInterval(searchTypedTimer);
+          searchTypedTimer = null;
+          leftRevealTimer = setTimeout(() => {
+            stage.classList.remove('is-typing-text');
+            stage.classList.add('is-show-left');
+            rightRevealTimer = setTimeout(() => {
+              stage.classList.add('is-show-right');
+            }, 300);
+          }, 120);
+        }
+      }, 22);
+    }
+
+    function renderShowcaseSite(idx, animateSequence = true) {
+      const list = showcaseSites[currentLang] || showcaseSites.vi;
+      const site = list[idx] || list[0];
+      activeSiteIndex = idx;
+
+      document.querySelectorAll('.hero-site-switcher .site-pill').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.siteIdx) === idx);
+      });
+
+      const stage = document.getElementById('ai-fan-stage');
+      if (!stage) return;
+
+      const isFitness = idx === 1;
+      stage.innerHTML = `
+        <div class="ai-fan-card ${isFitness ? 'fit-log-card' : ''} is-left" data-req="${site.left.requestLabel}">
+          ${buildLeftCardHtml(site.left)}
+        </div>
+        <div class="ai-fan-card ${isFitness ? 'fit-center-card' : ''} is-center" data-req="${site.center.requestLabel}">
+          <span class="ai-pub-badge"><i>✓</i> ${site.pubText}</span>
+          <div class="ai-gym-hero">
+            <img src="${site.center.image}" alt="${site.center.title}" />
+            <div class="ai-gym-topbar">
+              <span class="ai-gym-name">${site.center.topName}</span>
+              <span class="ai-gym-menu">☰</span>
+            </div>
+          </div>
+          <div class="ai-gym-body">
+            <div class="ai-gym-title">${site.center.title}</div>
+            <div class="ai-gym-cta">${site.center.cta}</div>
+            <div class="ai-gym-stats">
+              <div><strong>${site.center.s1Val}</strong><span>${site.center.s1Lab}</span></div>
+              <div><strong>${site.center.s2Val}</strong><span>${site.center.s2Lab}</span></div>
+              <div><strong>${site.center.s3Val}</strong><span>${site.center.s3Lab}</span></div>
+            </div>
+            <div class="ai-gym-thumbs">
+              <div class="ai-gym-thumb-box"><img src="${site.center.thumbImg}" alt="${site.center.topName}" /></div>
+              <div class="ai-gym-thumb-box"><strong>${site.center.statBig}</strong><span>${site.center.statLab}</span></div>
+            </div>
+          </div>
+          <span class="ai-float-cta">${site.center.floatCta}</span>
+        </div>
+        <div class="ai-fan-card ${isFitness ? 'fit-book-card' : ''} is-right" data-req="${site.right.requestLabel}">
+          ${buildRightCardHtml(site.right)}
+        </div>
+      `;
+
+      runSearchTypingThenRevealCards(site.searchText, stage, !animateSequence);
+
+      stage.querySelectorAll('.ai-fan-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          openPkgModal('Website 500K (Free Host + 1 Năm Tên Miền)', card.dataset.req || site.center.requestLabel);
+        });
+      });
+    }
+
+    document.querySelectorAll('.hero-site-switcher .site-pill').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderShowcaseSite(Number(btn.dataset.siteIdx || 0), true);
+      });
+    });
+
+    const heroSearchTrigger = document.getElementById('hero-search-trigger');
+    if (heroSearchTrigger) {
+      heroSearchTrigger.addEventListener('click', () => {
+        const list = showcaseSites[currentLang] || showcaseSites.vi;
+        const current = list[activeSiteIndex] || list[0];
+        openPkgModal('Website 500K (Free Host + 1 Năm Tên Miền)', current.center.requestLabel);
+      });
+    }
+
+    document.querySelectorAll('.hero-500k-tag').forEach((tag) => {
+      tag.addEventListener('click', (e) => {
+        const target = document.getElementById('nhan-bao-gia') || document.getElementById('lead-form');
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const phoneInput = document.getElementById('phone');
+          if (phoneInput) setTimeout(() => phoneInput.focus({ preventScroll: true }), 450);
+        }
+      });
+    });
+
+    // Marquee chạy Trái -> Phải + Vuốt/kéo mượt trên Mobile & Desktop
+    const olViewport = document.getElementById('ol-marquee-viewport');
+    const olTrack = document.getElementById('ol-marquee-track');
+    let olUserInteracting = false;
+    let olIsMouseDown = false;
+    let olDragStartX = 0;
+    let olDragStartScroll = 0;
+    let olResumeTimer = null;
+
+    function normalizeMarqueeScroll() {
+      if (!olViewport || !olTrack) return;
+      const halfWidth = olTrack.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+      if (olViewport.scrollLeft <= 1) {
+        olViewport.scrollLeft += halfWidth;
+      } else if (olViewport.scrollLeft >= halfWidth) {
+        olViewport.scrollLeft -= halfWidth;
+      }
+    }
+
+    function renderNeonMarquee() {
+      const primary = document.getElementById('ol-group-primary');
+      const clone = document.getElementById('ol-group-clone');
+      if (!primary || !clone) return;
+
+      const probLabel = currentLang === 'en' ? 'ISSUE' : 'VẤN ĐỀ';
+      const solLabel = currentLang === 'en' ? 'FIX' : 'GIẢI PHÁP';
+      const items = neonSignboardData[currentLang] || neonSignboardData.vi;
+
+      const html = items
+        .map(
+          (item) => `
+          <article class="ol-neon-card is-${item.theme}">
+            <div class="ol-neon-screen">
+              <div class="ol-neon-meta">
+                <span>${item.badge}</span>
+                <span class="ol-neon-stat">${item.stat}</span>
+              </div>
+              <div class="ol-neon-center">
+                <div class="ol-neon-box">${item.sign}</div>
+              </div>
+              <div class="ol-neon-caption">${item.caption}</div>
+            </div>
+            <div class="ol-rows-wrap">
+              <div class="ol-row-item is-prob">
+                <span class="ol-row-tag">${probLabel}</span>
+                <span class="ol-row-text">${item.prob}</span>
+              </div>
+              <div class="ol-row-item is-sol">
+                <span class="ol-row-tag">${solLabel}</span>
+                <span class="ol-row-text">${item.sol}</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      primary.innerHTML = html;
+      clone.innerHTML = html;
+
+      if (olViewport && olTrack) {
+        window.requestAnimationFrame(() => {
+          const halfWidth = olTrack.scrollWidth / 2;
+          if (halfWidth > 0 && olViewport.scrollLeft === 0) {
+            olViewport.scrollLeft = halfWidth;
+          }
+        });
+      }
+    }
+
+    function pauseMarqueeForTouch() {
+      olUserInteracting = true;
+      if (olResumeTimer) clearTimeout(olResumeTimer);
+    }
+
+    function resumeMarqueeAfterTouch() {
+      if (olResumeTimer) clearTimeout(olResumeTimer);
+      olResumeTimer = setTimeout(() => {
+        olUserInteracting = false;
+      }, 900);
+    }
+
+    if (olViewport && olTrack) {
+      olViewport.addEventListener('touchstart', pauseMarqueeForTouch, { passive: true });
+      olViewport.addEventListener('touchend', resumeMarqueeAfterTouch, { passive: true });
+      olViewport.addEventListener('touchcancel', resumeMarqueeAfterTouch, { passive: true });
+
+      olViewport.addEventListener('mousedown', (e) => {
+        olIsMouseDown = true;
+        pauseMarqueeForTouch();
+        olDragStartX = e.pageX - olViewport.offsetLeft;
+        olDragStartScroll = olViewport.scrollLeft;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!olIsMouseDown) return;
+        olIsMouseDown = false;
+        resumeMarqueeAfterTouch();
+      });
+
+      olViewport.addEventListener('mousemove', (e) => {
+        if (!olIsMouseDown) return;
+        e.preventDefault();
+        const x = e.pageX - olViewport.offsetLeft;
+        const walk = (x - olDragStartX) * 1.4;
+        olViewport.scrollLeft = olDragStartScroll - walk;
+        normalizeMarqueeScroll();
+      });
+
+      olViewport.addEventListener('scroll', normalizeMarqueeScroll, { passive: true });
+
+      function stepMarquee() {
+        if (!olUserInteracting && !document.hidden) {
+          const halfWidth = olTrack.scrollWidth / 2;
+          if (halfWidth > 0 && olViewport.scrollLeft <= 1) {
+            olViewport.scrollLeft += halfWidth;
+          }
+          olViewport.scrollLeft -= 0.65;
+          normalizeMarqueeScroll();
+        }
+        window.requestAnimationFrame(stepMarquee);
+      }
+      window.requestAnimationFrame(stepMarquee);
+    }
+
+    // Language Switcher
+    function applyLanguage(lang, notify = false) {
+      currentLang = lang === 'en' ? 'en' : 'vi';
+      try {
+        localStorage.setItem('vectra_lang', currentLang);
+      } catch (_) {}
+      document.documentElement.lang = currentLang;
+      document.title = t('page_title');
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = t(el.dataset.i18n);
+        if (val) el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const val = t(el.dataset.i18nHtml);
+        if (val) el.innerHTML = val;
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const val = t(el.dataset.i18nPlaceholder);
+        if (val) el.placeholder = val;
+      });
+
+      renderNeonMarquee();
+      renderShowcaseSite(activeSiteIndex, true);
+      if (notify) showToast(t('toast_lang'));
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
+    });
+
+    applyLanguage(currentLang, false);
+    revealPageSmoothly();
+  } catch (err) {
+    console.error('VECTRA init error:', err);
+    document.documentElement.classList.remove('is-page-loading');
+  }
+});
