@@ -158,6 +158,7 @@
   const ZOOM_PROBLEM_SOLUTION_ITEMS = [
     {
       num: '01',
+      topic: 'Tốc độ',
       painIcon: 'clock',
       solIcon: 'zap',
       painTitle: 'Web tải chậm, khách rời sớm',
@@ -168,6 +169,7 @@
     },
     {
       num: '02',
+      topic: 'Di động',
       painIcon: 'smartphone',
       solIcon: 'check-circle-2',
       painTitle: 'Vỡ khung trên điện thoại',
@@ -178,6 +180,7 @@
     },
     {
       num: '03',
+      topic: 'Chốt đơn',
       painIcon: 'mouse-pointer-click',
       solIcon: 'message-circle',
       painTitle: 'Khó tìm nút nhắn & mua',
@@ -188,6 +191,7 @@
     },
     {
       num: '04',
+      topic: 'Chi phí',
       painIcon: 'wallet',
       solIcon: 'gift',
       painTitle: 'Ngại chi phí khởi tạo',
@@ -732,7 +736,6 @@
      ========================================================= */
   function setCardZoomPhase(cardEl, phase) {
     if (!cardEl) return;
-    const pill = $('.zoom-phase-pill', cardEl);
     const painSlide = $('.zoom-slide.is-pain', cardEl);
     const solSlide = $('.zoom-slide.is-solution', cardEl);
 
@@ -740,20 +743,14 @@
 
     if (phase === 'pain') {
       cardEl.classList.remove('is-solution-phase');
-      if (pill) pill.textContent = 'ZOOM VẤN ĐỀ';
-
       painSlide?.classList.remove('is-zoom-out');
       painSlide?.classList.add('is-zoom-in');
-
       solSlide?.classList.remove('is-zoom-in');
       solSlide?.classList.add('is-zoom-out');
     } else {
       cardEl.classList.add('is-solution-phase');
-      if (pill) pill.textContent = 'ZOOM GIẢI PHÁP';
-
       painSlide?.classList.remove('is-zoom-in');
       painSlide?.classList.add('is-zoom-out');
-
       solSlide?.classList.remove('is-zoom-out');
       solSlide?.classList.add('is-zoom-in');
     }
@@ -770,7 +767,7 @@
       <article class="zoom-step-card" data-index="${idx}" data-phase="pain" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="false">
         <div class="zoom-card-top">
           <span class="zoom-card-num">${item.num}</span>
-          <span class="zoom-phase-pill">ZOOM VẤN ĐỀ</span>
+          <span class="zoom-topic-label">${item.topic}</span>
         </div>
 
         <div class="zoom-viewport">
@@ -811,7 +808,6 @@
 
     const cards = $$('.zoom-step-card', grid);
 
-    // Chạy vòng lặp cho từng card: Zoom Vấn đề -> Zoom Giải pháp -> lặp lại
     cards.forEach((card, idx) => {
       let currentPhase = 'pain';
       setCardZoomPhase(card, 'pain');
